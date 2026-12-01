@@ -12,7 +12,7 @@ Turns a technical book into per-chapter study notes that keep the author's reaso
 Ask for anything missing and don't start until you have it:
 - **Book file path** (EPUB or PDF).
 - **Notion page link.** The digests go under this page. Required up front.
-- **What the user already knows** about the subject. This sets how each chapter is triaged (step 2).
+- **What the user already knows** about the subject. This sets which terms the digest defines at first use.
 - Output directory. Default: `./<book-slug>/` next to the book file.
 
 Check how Notion can be reached before doing any work:
@@ -31,16 +31,11 @@ uv run ~/.claude/skills/book-digest/scripts/split_book.py <book> <outdir>/chapte
 
 The script also extracts the book's images into `<outdir>/images/` and puts `![alt](../images/name.png)` into the chapter files where each image appears (EPUB) or at the end of its page (PDF). `uv run` installs PyMuPDF automatically from the script's header (uv comes from `mise use -g uv`). PDF images are screenshots of their area on the page, so labels drawn on top of them are included.
 
-Then write `<outdir>/plan.md`: one line per chapter with its triage label (step 2) and a status (`todo` / `done` / `pushed`). This file tracks progress between sessions.
+Then write `<outdir>/plan.md`: one line per chapter with its source pages and a status (`todo` / `done` / `pushed`). This file tracks progress between sessions.
 
-## 2. Triage each chapter
+## 2. Review the plan
 
-Based on the TOC and what the user knows, give every chapter one label:
-- **core**: the reason to read the book, or hard material. Recommend reading the original. The digest still gets made, but it's lighter: a "what to watch for" guide, the key passages, and the questions. It supports the reading instead of replacing it.
-- **condense**: background, or partly known. Full digest at about 50–65% of the original length.
-- **reference**: API lists, config options, appendices. A short cheat sheet (tables and lists) is enough.
-
-Show the plan to the user and let them change labels before chapter 1.
+Every chapter gets the same treatment: a full digest at about 50–65% of the original length, written to be read instead of the book. There are no lighter tiers. Show the plan to the user before chapter 1 and let them drop or reorder chapters.
 
 ## 3. Digest ONE chapter
 
@@ -87,7 +82,7 @@ Write it to `<outdir>/digest/NN-title.md` (the file name keeps the zero-padded `
 ```markdown
 # N. Chapter title
 
-Triage: condense · Source: chapters/NN-title.md · pp. X–Y
+Source: chapters/NN-title.md · pp. X–Y
 
 ## <Section heading from the book>
 
