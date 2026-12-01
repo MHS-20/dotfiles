@@ -35,6 +35,20 @@
     return out;
   };
 
+  // Database rows: queryCollection on the block's collection + first view; null if unreadable (e.g. linked db without access).
+  const dbRows = async b => {
+    const cid = b.collection_id ?? b.format?.collection_pointer?.id, vid = b.view_ids?.[0];
+    if (!cid || !vid) return null;
+    try {
+      const res = await post("queryCollection", {
+        collection: { id: cid, spaceId: b.space_id }, collectionView: { id: vid, spaceId: b.space_id },
+        loader: { type: "reducer", reducers: { collection_group_results: { type: "results", limit: 10000 } },
+                  searchQuery: "", userTimeZone: "UTC" },
+      });
+      return res.result?.reducerResults?.collection_group_results?.blockIds ?? null;
+    } catch (e) { console.warn("db", cid, e.message); return null; }
+  };
+
   // Walk the tree: a page's `content` lists its child blocks; sub-pages are blocks of type "page"
   // (also when nested inside toggles or columns, so every block with content is descended into).
   const pages = [], seen = new Set([root]);
@@ -52,7 +66,15 @@
       const b = kids[id];
       if (!b || b.alive === false) continue;                       // deleted or not readable
       if (b.type === "page") pages.push(b);
-      if (b.type?.startsWith("collection_view")) { skippedDb++; continue; } // databases: rows not walked
+      if (b.type?.startsWith("collection_view")) {                 // database: walk its rows
+        const rows = await dbRows(b);
+        if (rows === null) { skippedDb++; continue; }
+        const fresh = rows.filter(r => !seen.has(r));
+        fresh.forEach(r => seen.add(r));
+        const rb = await fetchBlocks(fresh);
+        for (const r of fresh) if (rb[r] && rb[r].alive !== false) { pages.push(rb[r]); if (rb[r].content?.length) queue.push(r); }
+        continue;
+      }
       if (b.content?.length) queue.push(id);
     }
     console.log(`found ${pages.length} pages so far`);

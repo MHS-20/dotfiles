@@ -9,9 +9,9 @@ The material is for recall in an interview. It is not a script. Short, structure
 
 ## Files
 
-Local, in `~/Work/Personal/`, each mirrored to a Notion page under **Behavioral Interview** (`3726da3fac8580158cffc81be1ab2a83`):
+Notion only, under **Behavioral Interview** (`3726da3fac8580158cffc81be1ab2a83`). There are no local copies; the names below are labels, not files:
 
-| File | Notion page | Content |
+| Label | Notion page | Content |
 |---|---|---|
 | `stories-core.md` | `3c96da3fac858075b6c2f4e5bbf97f47` | Main STAR stories + the core cheat sheet |
 | `stories-secondary.md` | `4176da3fac85819780dec98f625c27fb` | Backup stories + their cheat sheet |
@@ -108,7 +108,6 @@ The story bank stays general. Per company, only the mapping and a few answers ch
 
 ## Syncing with Notion
 
-- The user edits Notion directly. **Before every update**, fetch the page, normalise tabs to two spaces, and apply the same edits to the Notion text and to the local file. Never overwrite Notion with the local file without checking for differences first.
-- Bring the user's Notion edits back into the local file.
-- Struck-out (`~~`) stories stay in Notion; drop them locally.
-- `ntn pages edit` replaces the whole body. Drop the local `# Title` line, since the page has its own title.
+- Notion is the only copy, and the user edits it directly. **Before every update**, fetch the page, normalise tabs to two spaces, and make the edit on that fetched text, so the user's edits are kept.
+- Struck-out (`~~`) stories stay as they are.
+- `ntn pages edit` replaces the whole body; strip the frontmatter from the fetched text, since the page has its own title.
