@@ -1,6 +1,6 @@
 ---
 name: lesson-learned
-description: Write a recap of the general, reusable low-level/systems-programming knowledge surfaced in a technical Q&A or mentoring conversation (e.g. code-crafter stages, debugging sessions, concept explanations) — not a summary of the project or stage itself. Published as a page in the Notion Lessons knowledge base. Use when the user asks for a "recap," "summary of what I learned," "lesson learned," or wants their questions/doubts captured for later review.
+description: "Use when the user asks for a \"recap\", \"lesson learned\" or \"summary of what I learned\" from a technical Q&A, debugging or mentoring conversation. Writes the reusable systems knowledge, not a project summary, to the Notion Lessons knowledge base."
 ---
 
 # Recap Lesson Learned

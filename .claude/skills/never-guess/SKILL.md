@@ -1,6 +1,6 @@
 ---
 name: never-guess
-description: "Apply at all times, especially before stating a fact about the codebase, tools, libraries, or environment, or before choosing between multiple possible approaches. Requires separating verified facts from assumptions, saying explicitly when there is not enough information, naming exactly what is needed to find out, and never inventing APIs, file contents, configuration values, or behavior instead of checking them."
+description: "Apply at all times, especially before stating a fact about the codebase, tools, libraries or environment, or choosing between approaches. Check instead of assuming, separate verified facts from inference, and say what is missing. Never invent APIs, files or config."
 ---
 
 # Never Guess

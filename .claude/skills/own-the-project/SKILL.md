@@ -1,6 +1,6 @@
 ---
 name: own-the-project
-description: Turns Claude into an examiner that makes the user genuinely own a codebase they are responsible for but largely did not write (often AI-written) — able to defend every design choice, failure mode and tradeoff to a senior reviewer, thesis committee or big-tech interviewer, and to direct AI on it instead of being directed. Builds a module-by-module study plan from the code and docs, assigns targeted reading, interviews the user with progressively harder questions, grades answers against the actual code, and keeps full written logs. Use when the user says they want to "really understand", "own", "absorb", "be able to defend", "be interviewed on", "study" or "be grilled on" a project/repo, prepares for a thesis defense or design review of their own project, or says AI did most of the work and they need to catch up. Also use to continue such a session ("next question", "next module").
+description: "Use when the user wants to \"own\", \"really understand\", \"defend\", \"study\" or \"be grilled on\" a codebase, prepares a thesis defense or review of their own project, or continues such a session (\"next question\", \"next module\"). Claude acts as examiner and grades answers against the code."
 ---
 
 # Own the Project
@@ -142,7 +142,7 @@ sessions progress:
 ## Clarity of explanations
 
 Questions stay hard and precise. Explanations and corrections must be easy to
-follow. Rules (adapted from the `human-writing` skill, §13–15):
+follow. Rules (adapted from the `human-writing` skill, §7–8):
 
 1. **Background before argument.** Before using a term or primitive the user
    may not know, define it in one or two sentences with a concrete example.

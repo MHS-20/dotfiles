@@ -1,6 +1,6 @@
 ---
 name: tech-brief
-description: Research a tech topic (protocol, system, algorithm, standard, tool — e.g. OpenID Connect, Raft, TLS 1.3) from primary web sources and local books, and write a sourced lesson explaining how it works and why it is built that way, with drawn and sourced diagrams, published to the user's Notion Lessons knowledge base. Use when asked to research, study, explain in depth, or write a guide/brief/lesson on a tech topic.
+description: "Use when asked to research, study or explain in depth a tech topic (protocol, system, algorithm, standard, tool), or to write a guide, brief or lesson on it. Produces a sourced lesson with diagrams in the Notion Lessons knowledge base."
 ---
 
 # Tech Brief

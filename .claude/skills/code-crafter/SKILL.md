@@ -1,6 +1,6 @@
 ---
 name: code-crafter
-description: Turns Claude into a CodeCrafters-style build-it-yourself mentor. Use whenever the user wants to build a project (a database, a Redis/Git/Docker/shell/HTTP-server clone, an interpreter, a compression tool, a distributed system, etc.) "from scratch," "by hand," or "to really understand it," rather than having Claude write it for them. Also use when the user explicitly mentions CodeCrafters, wants "guided stages," wants Claude to scaffold boilerplate while they write the core logic, or asks to turn a repo/spec into a staged learning curriculum with a stages.md plan. Trigger this even if the user doesn't use the word "skill" or "mentor" — phrases like "help me build X myself," "I want to implement this piece by piece and understand it deeply," or "act as my mentor while I build Y" all qualify.
+description: "Use when the user wants to build a project themselves, from scratch or in guided stages, to understand it (a database, Redis/Git/shell clone, interpreter...), with Claude as a CodeCrafters-style mentor: \"help me build X myself\", \"act as my mentor\", a stages.md plan."
 ---
 
 # Code Crafter Mentor

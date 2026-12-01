@@ -3,7 +3,7 @@
 
 Usage: NOTION_TOKEN=... push_notion.py <parent-page-url-or-id> <file.md>
 Handles headings, paragraphs, bullets, numbered lists, quotes, code blocks,
-<details> (as a toggle), ![alt](path) images (local files are uploaded via
+<details> (as a toggle), pipe tables (first row is the header), ![alt](path) images (local files are uploaded via
 the File Upload API, URLs are embedded; each is centered at IMAGE_WIDTH of the page) and **bold**/`code` inline. Stdlib only.
 """
 import json
@@ -92,7 +92,14 @@ def block(kind, text, **extra):
     return {"object": "block", "type": kind, kind: {"rich_text": rich(text), **extra}}
 
 
+LANG_ALIASES = {"cpp": "c++", "cxx": "c++", "text": "plain text", "txt": "plain text", "console": "shell",
+                "sh": "shell", "asm": "assembly", "nasm": "assembly", "x86asm": "assembly", "gas": "assembly",
+                "llvm": "llvm ir", "rs": "rust", "py": "python", "js": "javascript", "ts": "typescript",
+                "cs": "c#", "csharp": "c#", "yml": "yaml", "objc": "objective-c"}
+
+
 def code_block(lines, lang):
+    lang = LANG_ALIASES.get((lang or "").lower(), (lang or "").lower())
     text = "\n".join(lines)
     chunks = [text[i:i + MAX_TEXT] for i in range(0, len(text), MAX_TEXT)] or [""]
     return {"object": "block", "type": "code", "code": {
@@ -118,6 +125,19 @@ def parse(md, base_dir="."):
             target = toggle["toggle"]["children"]
         elif line.startswith("</details>"):
             target = None
+        elif line.lstrip().startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-{3,}:?", c) for c in cells):  # skip the |---| separator row
+                    rows.append(cells)
+                i += 1
+            width = max(len(r) for r in rows)
+            out({"object": "block", "type": "table", "table": {
+                "table_width": width, "has_column_header": True, "has_row_header": False,
+                "children": [{"object": "block", "type": "table_row", "table_row": {
+                    "cells": [rich(c) for c in r + [""] * (width - len(r))]}} for r in rows]}})
+            continue
         elif m := re.match(r"!\[(.*?)\]\((.+?)\)\s*$", line.strip()):
             out(image_block(m.group(2), m.group(1), base_dir))
         elif m := re.match(r"(#{1,6}) (.*)", line):
@@ -153,7 +173,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     if "NOTION_TOKEN" not in os.environ:
-        sys.exit("NOTION_TOKEN is not set")
+        sys.exit("NOTION_TOKEN is not set (try: NOTION_TOKEN=$(ntn auth token </dev/null) ...)")
     parent, path = sys.argv[1:]
     md = open(path, encoding="utf-8").read()
     title_match = re.match(r"# (.*)\n", md)

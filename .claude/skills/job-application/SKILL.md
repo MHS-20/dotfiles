@@ -1,6 +1,6 @@
 ---
 name: job-application
-description: Find new job postings efficiently (LinkedIn guest API + Greenhouse/Lever/Ashby boards, deduped against tracker/seen-urls.txt), keep tracker/active.md and tracker/applied.md up to date, fill a job application form in the browser from the local profile/resume/letters, then, once the user confirms it is submitted, research the company and write a short brief with interview questions to submitted/. Use when the user asks to search for new jobs, apply to a job, fill an application, manage the tracker, or says an application was submitted.
+description: "Use when the user asks to search for new jobs, apply to a job, fill in an application form, update the job tracker, or says an application was submitted (then writes a company brief with interview questions)."
 ---
 
 # Job application

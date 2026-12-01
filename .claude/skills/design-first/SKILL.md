@@ -1,6 +1,6 @@
 ---
 name: design-first
-description: Gate non-trivial code changes behind a design discussion the user leads, so the user directs the AI instead of following it. Before any code is written, the user and Claude agree — checkpoint by checkpoint — on the problem, the invariants touched, the chosen approach among real alternatives, the structure, the failure modes, and the test plan; then implementation happens in reviewable diffs the user reads. Use when the user asks for a feature, fix, refactor or protocol change that touches an invariant, a concurrency/ordering/consistency path, a public interface or schema, or more than a few files; when the user says "let's design", "discuss first", "before you code", "I want to stay in control"; or when the user is accountable for a codebase (thesis, review, interview) and wants to guide the AI. Skip for typos, renames, formatting, trivial one-file fixes, or when the user says "just do it".
+description: "Use before coding a feature, fix or refactor that touches an invariant, concurrency, a public interface or schema, or more than a few files, or when the user says \"let's design\" or \"discuss first\". The user leads the design, then code follows. Skip for trivial fixes or \"just do it\"."
 ---
 
 # Design First

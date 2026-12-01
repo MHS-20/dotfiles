@@ -38,8 +38,8 @@ cross-cutting or the repo doesn't use scopes.
 | `chore`    | maintenance that doesn't fit the above (tooling, config, cleanup) |
 | `revert`   | reverts a previous commit                                         |
 
-If a change touches more than one type's worth of work, split it into
-separate commits rather than picking one type to cover everything.
+Split different features or refactors into separate commits. For a bundle of
+small changes, use the type of the most significant one.
 
 ## Rules
 
@@ -62,9 +62,8 @@ separate commits rather than picking one type to cover everything.
   header — `Closes #123` or `Refs #123` on its own line directly after the
   header. This is the one addition allowed beyond the header; it is a
   reference, not a body.
-- One logical change per commit. Don't bundle unrelated files or multiple
-  concerns into a single commit just to save time — see the atomic-commit
-  rule this pairs with in `omni`.
+- One logical change per commit. Small fixes, chores and docs updates may share
+  one; `omni` has the rule for splitting work into commits.
 - Never write a vague header like `fix: bug fix` or `chore: updates`. The
   summary must be specific enough that `git log --oneline` alone tells a
   reader what happened.
@@ -101,5 +100,5 @@ new commits regardless of history.
 - Imperative mood ("add", "fix") — this team uses past tense, not the
   common Conventional Commits default.
 - Scopes invented for changes that aren't actually localized to one area.
-- Combining multiple types of change into one commit to avoid writing two
+- Combining separate features or refactors into one commit to avoid writing two
   headers.

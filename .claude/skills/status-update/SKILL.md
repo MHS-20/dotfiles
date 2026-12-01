@@ -1,6 +1,6 @@
 ---
 name: status-updates
-description: "Apply throughout any multi-step or non-trivial task. State the plan before starting, give progress updates at natural milestones rather than only at the end, report every issue found using a fixed format that includes likely cause and proposed fix, and stop to ask before taking an action that is hard to reverse or has more than one reasonable approach."
+description: "Apply throughout any multi-step task: state the plan first, report at milestones, describe each issue with its likely cause and proposed fix, and ask before an action that is hard to reverse or has several reasonable approaches."
 ---
 
 # Status Updates

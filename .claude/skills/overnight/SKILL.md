@@ -1,6 +1,6 @@
 ---
 name: overnight
-description: Use when the user asks Claude to work autonomously for an extended unattended period (e.g. "overnight", "while I sleep", "run this on auto-loop", "I'll be away for hours") on a list of tasks such as running benchmarks, tests, migrations, or long builds. Covers how to keep going without stopping, poll long-running processes instead of blocking, use timeouts, avoid asking questions, protect correctness/no-regressions, and produce a minimal final report.
+description: "Use when the user asks for long unattended work (\"overnight\", \"while I sleep\", \"I'll be away for hours\"): benchmarks, tests, migrations, long builds. Keeps going without questions, polls with timeouts, guards against regressions, ends with a short report."
 ---
 
 # Overnight Autonomous Work

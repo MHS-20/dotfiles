@@ -1,16 +1,6 @@
 ---
 name: omni
-description: |-
-  Conventions for implementing code once the design is agreed (typically
-  after design-first): header-only Conventional
-  Commits with small/frequent commits, code quality judged by elegance,
-  simplicity, and SOLID principles, terse token-conscious responses
-  outside of documentation, avoiding over-engineered code and comments,
-  keeping the user informed with plans and milestones, updating existing
-  documentation in place alongside behavior changes, and never guessing a
-  fact that can be looked up. Use when writing, editing or committing code.
-  Not for study, examining or design discussion (own-the-project,
-  design-first), which need full explanations, not terse output.
+description: "Use when implementing, editing or committing code, once the design is agreed. Says which other skills to load for the change at hand, and sets terse output, simplest-solution-first, commit granularity and progress reports. Not for study or design discussion."
 license: MIT
 compatibility: opencode
 metadata:
@@ -19,24 +9,51 @@ metadata:
 ---
 ## What I do
 
-Bundle seven conventions that apply to nearly every coding task, so they
-don't need to be repeated per-skill.
+Set the conventions that apply to nearly every coding task, and route to the
+skill that covers each kind of change in depth.
+
+## Load the matching skills
+
+Before the first edit, match the change against this table and load the skills
+that apply. Check again when the scope grows, for example when a local fix turns
+out to need a retry or a schema change.
+
+| When the change involves | Load |
+| --- | --- |
+| Any source code | `code-quality` |
+| An invariant, public interface, schema, or more than a few files, with no agreed design | `design-first` |
+| A choice between architectures, an API contract, a migration | `design-decisions` |
+| New or reshaped classes, interfaces, patterns | `object-design` |
+| Restructuring without changing behavior, legacy code | `refactoring` |
+| Writing, changing or fixing tests | `testing` |
+| A table, collection, index, constraint or migration | `database-design` |
+| A network call, queue, cache, replica, lock or retry | `distributed-systems` |
+| Untrusted input, auth, secrets, dependencies | `security-audit` |
+| A latency, throughput, memory or cost goal | `performance` |
+| CI/CD, deployment, alerts, infrastructure | `devops-sre` |
+| Behavior, config, API or setup that docs describe | `doc-corpus` |
+| A commit | `commit-messages` |
+| Reviewing the finished change, or a PR | `code-review` |
+
+- Load only what matches. A small fix usually needs `code-quality` alone, plus
+  `testing` if it adds a test.
+- Each skill lists its own references, checklists and templates. Open only those
+  its table points to for the case at hand, and run its checklist before
+  reporting the change as done.
+- If a matching skill was skipped, say so in the final report.
 
 ## Minimal Output
 - Always be very minimal and concise in what you write as output 
 
 ## Commits
 
-- Use Conventional Commits format for the header only: `type(scope): subject`.
-  No commit body.
-- Don't make too many small commits for stupid things,
-  like different commits for different docs updates.
-  Bundle together fixes, chores and docs commit.
-  Use different commit for different features or refactors.
-  If a task naturally splits into steps, commit after each step rather than at the end.
-- If there is a plan or a todo list, don't reference in the commit messages the phases or items number
-  Don't commit todo or plans.
-- Don't put your name as co-author in commit messages.
+Message format: `commit-messages`. This section decides how work is split into
+commits, and wins where the two differ.
+
+- Use different commits for different features or refactors. If a task naturally
+  splits into steps, commit after each step rather than at the end.
+- Don't make many tiny commits: bundle small fixes, chores and docs updates.
+- Never commit plan or todo files.
 
 ## Code quality
 
@@ -122,32 +139,18 @@ don't need to be repeated per-skill.
 - Be very short in the output and final report when a task is done,
   don't write a wall of text, just very few words.
 
-## Documentation corpus
+## Documentation
 
-- Whenever a change alters behavior, a public API, config, or setup steps,
-  update the existing documentation that covers it, in the same commit as
-  the code change — not as an afterthought.
-- Update in place: find the doc(s) already describing the affected behavior
-  and revise them. Don't propose new filenames, new doc files, or a
-  changelog entry — work within whatever documentation structure the repo
-  already has.
-- If there is a plan or a todo list, don't reference in the phases or items number in the docs.
-  Don't reference plan, todo or next steps files in the docs nor in source code comments.
-- Write docs and code comments about the current design, not its history:
-  keep the problem a choice solves and the failure of the alternative, in the
-  present tense; drop "used to", "originally", "no longer", "until it was
-  fixed", "the previous version did X". Rewrite "X broke, so it became Y" as
-  "Y, because X would fail this way". History belongs only in the changelog
-  and commit messages.
+`doc-corpus` decides what to write and where. Update the docs that cover a
+changed behavior, API, config or setup step in the same commit as the code.
+Docs and code comments never mention a plan, todo or phase, and describe the
+current design, not its history.
 
 ## Never guess
 
-- If a fact needed to proceed (a file's contents, a function's signature, an
-  env var's value, an external API's behavior) isn't already known with
-  certainty, look it up: read the file, grep the repo, check the docs.
-- If it truly can't be determined, stop and ask the user rather than
-  proceeding on an assumption.
-- State assumptions explicitly whenever one is unavoidable.
+Look up any fact the change depends on (file contents, signatures, config values,
+external behavior). If it can't be determined, ask. `never-guess` has the full
+rule.
 
 ## When to use me
 
