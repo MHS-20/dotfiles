@@ -1,6 +1,6 @@
 # 1:1 with {manager} — {date}
 
-You own this agenda. Share it a day before (manager-style dependent). Follow up important decisions by email. [SWEG ch. 2; SDCH ch. 10; CTC ch. 16; ESE ch. 4]
+You own this agenda. Share it a day before (manager-style dependent). Follow up important decisions by email.
 
 ## Running doc (newest on top)
 

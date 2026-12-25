@@ -1,6 +1,6 @@
 # Brag doc / work log — {Name}, {period}
 
-Update weekly (10 minutes, Friday). Share with your manager every few weeks. Copy into your self-review at review time. Write each item while it's fresh: outcome first, with numbers. [SWEG ch. 2–4; ESE ch. 1, 6; CTC ch. 16; SDCH ch. 39]
+Update weekly (10 minutes, Friday). Share with your manager every few weeks. Copy into your self-review at review time. Write each item while it's fresh: outcome first, with numbers.
 
 ## Goals for this period (agreed with manager on {date})
 - {goal} — linked to {team/company goal} — status: {on track / at risk / done}
@@ -32,4 +32,4 @@ Update weekly (10 minutes, Friday). Share with your manager every few weeks. Cop
 - **Peer feedback / praise:** …
 - **Next period:** …
 
-Credit collaborators: "I led X, coordinating a team of three — we shipped on time and achieved Y" [ESE ch. 6].
+Credit collaborators: "I led X, coordinating a team of three — we shipped on time and achieved Y".

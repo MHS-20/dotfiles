@@ -1,6 +1,6 @@
 # Weekly reflection — week of {date}
 
-15 minutes, end of the week. Feeds the brag doc and next week's plan. [ESE ch. 1; CC ch. 33; ACC ch. 2; SWEG ch. 6; OYTC ch. 9]
+15 minutes, end of the week. Feeds the brag doc and next week's plan.
 
 ## 1. Did I deliver my #1 priority?
 - #1 this week was: …  → done / not done (why: …)
@@ -36,4 +36,4 @@
 - One thing to stop or say no to: …
 - One learning slot: …
 
-Quarterly: "What have I learned in the past three months?" If the answer is nothing, twice in a row, act (see `references/learning-and-growth.md` §8). [CTC ch. 16]
+Quarterly: "What have I learned in the past three months?" If the answer is nothing, twice in a row, act (see `references/learning-and-growth.md` §8).

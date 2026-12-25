@@ -1,6 +1,6 @@
 # Threat model: <system / feature>
 
-> Classification: **sensitive** (a threat model is "practical blueprints about how to attack the system") [TM ch. 6, p. 173]. Store it access-controlled and versioned.
+> Classification: **sensitive** (a threat model is "practical blueprints about how to attack the system"). Store it access-controlled and versioned.
 
 | | |
 |---|---|
@@ -11,11 +11,11 @@
 
 ## 1. What are we working on?
 - **Elevator pitch** (2–3 sentences):
-- **Scope**: in / out (and why). Backups, admin paths, CI/CD and third parties are in by default. [DSS ch. 6]
-- **Assumptions** (scale, target value, legacy constraints, expected security level, future changes): [DSS ch. 6]
-- **Diagram**: DFD with trust boundaries, protocols, initiators; sequence diagrams for authN/authZ flows. Link or embed. [TM ch. 1]
+- **Scope**: in / out (and why). Backups, admin paths, CI/CD and third parties are in by default.
+- **Assumptions** (scale, target value, legacy constraints, expected security level, future changes):
+- **Diagram**: DFD with trust boundaries, protocols, initiators; sequence diagrams for authN/authZ flows. Link or embed.
 
-### Data dictionary [SDO ch. 11]
+### Data dictionary
 | Data | Classification (Public / Staff / Workgroup / Specific individuals) | Where stored | Retention / deletion | Notes (PII, secrets, regulated) |
 |---|---|---|---|---|
 
@@ -41,7 +41,7 @@ Walk STRIDE per element and boundary, the subject list (`checklists/threat-model
 | ID | Risk | Reasoning | Invalidating condition | Accepted by | Expires |
 |---|---|---|---|---|---|
 
-## 4. Rapid risk assessment (optional, per service) [SDO ch. 11]
+## 4. Rapid risk assessment (optional, per service)
 | | Reputation | Productivity | Finances | Likelihood (one per row) | Risk |
 |---|---|---|---|---|---|
 | Confidentiality | | | | | |

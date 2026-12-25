@@ -1,6 +1,6 @@
 # PR description templates
 
-Pick the one that matches the title's type prefix. Delete sections that don't apply. [LGTM ch. 2, 5]
+Pick the one that matches the title's type prefix. Delete sections that don't apply.
 
 ## feat
 

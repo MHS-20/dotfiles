@@ -1,6 +1,6 @@
 # Production readiness review
 
-Use before a launch, before SRE/ops takes on a service, or when auditing a service that keeps paging. Based on SRE ch. 27, 32 and App. E (launch coordination checklist), DOH ch. 16 (launch guidance), SRW ch. 13 (pipeline maturity), SRW ch. 18, LiA ch. 8, KBP. Scale it to the service: a fast path applies to changes with "no new server executables and a traffic increase under 10%" (SRE ch. 27). Every item should trace to a real past failure; prune the list once or twice a year.
+Use before a launch, before SRE/ops takes on a service, or when auditing a service that keeps paging. Based on SRE ch. 27, 32 and App. E (launch coordination checklist), DOH ch. 16 (launch guidance), SRW ch. 13 (pipeline maturity), SRW ch. 18, LiA ch. 8, KBP. Scale it to the service: a fast path applies to changes with "no new server executables and a traffic increase under 10%". Every item should trace to a real past failure; prune the list once or twice a year.
 
 Mark each item: ✅ done · ⚠️ gap with owner and date · ➖ not applicable (say why).
 

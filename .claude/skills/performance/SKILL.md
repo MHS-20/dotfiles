@@ -5,7 +5,7 @@ description: "Use for slow endpoints, high p99, memory growth, CPU or cost spike
 
 # Performance
 
-The standard in one sentence: **state the target (operation, load, percentile, resource budget), measure the distribution before and after with a method you'd defend in review, find the bottleneck with profiles rather than guesses, fix it at the highest level that works (requirement → placement → algorithm → code), keep every optimization that earns its complexity and revert the rest, and stop when the target is met.** [CCo ch. 25; EG ch. 3; Lat ch. 2]
+The standard in one sentence: **state the target (operation, load, percentile, resource budget), measure the distribution before and after with a method you'd defend in review, find the bottleneck with profiles rather than guesses, fix it at the highest level that works (requirement → placement → algorithm → code), keep every optimization that earns its complexity and revert the rest, and stop when the target is met.**
 
 Bar: a strict senior reviewer at a top company. Numbers come with percentiles, load, variance and environment; benchmarks are open-loop, warmed up, correct and compared statistically; cost per request and memory are reported with latency. No dogma either way: *premature optimization is the root of all evil* doesn't excuse N+1 queries or a database on the wrong continent, and *make it fast* doesn't excuse unmeasured, unreadable tuning.
 
@@ -20,21 +20,21 @@ Not for: whether replication/caching stays correct under failure, cache-loss cap
 
 ## Core rules
 
-1. **No target, no optimization.** Write the requirement as operation + dataset/load + latency at a percentile + CPU/memory/cost budget; get or propose a number; use it to decide *not* to optimize. [EG ch. 3; CCo ch. 25; SMT ch. 5] → `references/latency-budgets-and-compounding.md`
-2. **Latency is a distribution.** Report p50/p95/p99/max with count and load; never a lone average; aggregate histograms, never percentiles; measure client-side. [Lat ch. 2; DDIA ch. 1; EG ch. 6] → `references/measuring-and-percentiles.md`
-3. **Fan-out multiplies tails.** P(slow) = 1 − (1 − p)^N: 1% slow legs × 100 legs ≈ 63% slow requests; cut legs, hedge idempotent reads, bound with timeouts. [Lat ch. 2, 10; DDIA ch. 1] → `measuring-and-percentiles.md` §3
-4. **Do the napkin math first.** Latency constants, round trips × RTT, Little's law (in-flight = rate × latency), Amdahl's ceiling; a big gap between estimate and measurement means waste or a bug. [Lat ch. 1–2; EG ch. 3, 7, app. A] → `latency-budgets-and-compounding.md`
-5. **Measure honestly.** Open-loop load (no coordinated omission), isolated generator, timeouts counted, production-like hardware and data, warm-up, repeated runs with ≤ ~5% variance, statistical comparison against a baseline re-run in the same session. [Lat ch. 2; EG ch. 7–8; CCo ch. 25; OC ch. 3] → `references/benchmarking-and-profiling.md`
-6. **Profile before you hypothesize.** CPU *and* off-CPU/wall-clock, heap allocated vs in-use; read flame graphs by width; most time sits in a few percent of the code. [EG ch. 9; CCo ch. 25; RSE ch. 6] → `benchmarking-and-profiling.md` §6
-7. **Fix at the highest level that works.** Requirement → placement/round trips → algorithm/data structure → code → OS/hardware; one level and one change per iteration; keep it only if measured, else revert. [CCo ch. 25; EG ch. 3; OC ch. 1, 5; Fowler ch. 2] → `references/when-not-to-optimize.md` §3
-8. **Distance beats code.** Put compute next to its data and users; count round trips; kill N+1s; pool connections; `TCP_NODELAY` for request/response. [Lat ch. 3; DWA ch. 10; BM ch. 4] → `references/colocation-and-data-placement.md`
-9. **The fastest work is no work.** Remove hidden work (debug logs, syscalls, copies, serialization, re-validation), fix complexity, then constants; precompute what can be stale. [Lat ch. 7; EG ch. 10–11; OC ch. 7–11; CCo ch. 25–26] → `references/eliminating-work.md`
-10. **Cache with evidence, and fix the miss path.** Size to the working set, coordinate concurrent misses, bound and evict, test invalidation; the miss path still sets p99. [Lat ch. 6; CCC ch. 16; SMT ch. 5] → `references/caching.md`
-11. **Allocate less before tuning the runtime.** Pre-allocate, avoid copies, stream with fixed buffers, contiguous data; pools only when profiles show allocation rate; GC tuning last; know how every background task stops. [EG ch. 5, 10–11; OC ch. 1, 6, 13; Lat ch. 7] → `references/memory-and-allocation.md`
-12. **Remove sharing before optimizing locks.** Partition, shorten critical sections, add bounded concurrency last with enough work per task; lock-free only for proven hot spots, from a proven library. [Lat ch. 5, 8; EG ch. 4, 10; OC ch. 12; SMT ch. 1] → `references/concurrency-and-wait-free.md`
-13. **Hide what you can't remove, with bounds.** Async for overlapping I/O, batching to the latency budget, never block an event loop, bounded queues and backpressure; prefetch/speculate/hedge only idempotent, side-effect-free work with a measured hit rate. [Lat ch. 10–11] → `references/async-and-backpressure.md`, `references/predictive-techniques.md`
-14. **Efficiency is cost.** Rank work by rate × cost per request; report CPU, memory and cost per request with latency; faster via more servers isn't more efficient; buy hardware when it's cheaper and the software is in-house. [SMT ch. 5; RSE ch. 6; EG ch. 1; CCo ch. 25] → `references/resource-efficiency-and-cost.md`
-15. **Neither *never optimize* nor *always fast*.** Equally simple and more efficient is the default, not premature; design-level choices (placement, data model, algorithm class) are made early; micro-tuning waits for a profile and stays isolated, tested and commented. [EG ch. 1, 3; PoSD ch. 20; ACC ch. 5; CCo ch. 25] → `when-not-to-optimize.md`
+1. **No target, no optimization.** Write the requirement as operation + dataset/load + latency at a percentile + CPU/memory/cost budget; get or propose a number; use it to decide *not* to optimize. → `references/latency-budgets-and-compounding.md`
+2. **Latency is a distribution.** Report p50/p95/p99/max with count and load; never a lone average; aggregate histograms, never percentiles; measure client-side. → `references/measuring-and-percentiles.md`
+3. **Fan-out multiplies tails.** P(slow) = 1 − (1 − p)^N: 1% slow legs × 100 legs ≈ 63% slow requests; cut legs, hedge idempotent reads, bound with timeouts. → `measuring-and-percentiles.md` §3
+4. **Do the napkin math first.** Latency constants, round trips × RTT, Little's law (in-flight = rate × latency), Amdahl's ceiling; a big gap between estimate and measurement means waste or a bug. → `latency-budgets-and-compounding.md`
+5. **Measure honestly.** Open-loop load (no coordinated omission), isolated generator, timeouts counted, production-like hardware and data, warm-up, repeated runs with ≤ ~5% variance, statistical comparison against a baseline re-run in the same session. → `references/benchmarking-and-profiling.md`
+6. **Profile before you hypothesize.** CPU *and* off-CPU/wall-clock, heap allocated vs in-use; read flame graphs by width; most time sits in a few percent of the code. → `benchmarking-and-profiling.md` §6
+7. **Fix at the highest level that works.** Requirement → placement/round trips → algorithm/data structure → code → OS/hardware; one level and one change per iteration; keep it only if measured, else revert. → `references/when-not-to-optimize.md` §3
+8. **Distance beats code.** Put compute next to its data and users; count round trips; kill N+1s; pool connections; `TCP_NODELAY` for request/response. → `references/colocation-and-data-placement.md`
+9. **The fastest work is no work.** Remove hidden work (debug logs, syscalls, copies, serialization, re-validation), fix complexity, then constants; precompute what can be stale. → `references/eliminating-work.md`
+10. **Cache with evidence, and fix the miss path.** Size to the working set, coordinate concurrent misses, bound and evict, test invalidation; the miss path still sets p99. → `references/caching.md`
+11. **Allocate less before tuning the runtime.** Pre-allocate, avoid copies, stream with fixed buffers, contiguous data; pools only when profiles show allocation rate; GC tuning last; know how every background task stops. → `references/memory-and-allocation.md`
+12. **Remove sharing before optimizing locks.** Partition, shorten critical sections, add bounded concurrency last with enough work per task; lock-free only for proven hot spots, from a proven library. → `references/concurrency-and-wait-free.md`
+13. **Hide what you can't remove, with bounds.** Async for overlapping I/O, batching to the latency budget, never block an event loop, bounded queues and backpressure; prefetch/speculate/hedge only idempotent, side-effect-free work with a measured hit rate. → `references/async-and-backpressure.md`, `references/predictive-techniques.md`
+14. **Efficiency is cost.** Rank work by rate × cost per request; report CPU, memory and cost per request with latency; faster via more servers isn't more efficient; buy hardware when it's cheaper and the software is in-house. → `references/resource-efficiency-and-cost.md`
+15. **Neither *never optimize* nor *always fast*.** Equally simple and more efficient is the default, not premature; design-level choices (placement, data model, algorithm class) are made early; micro-tuning waits for a profile and stays isolated, tested and commented. → `when-not-to-optimize.md`
 
 ## Workflow
 
@@ -86,7 +86,6 @@ Reviewing a perf PR or design: blockers are no target, single-run or averaged nu
 | Perf PR / change checklist | `checklists/performance-change.md` |
 | Investigation write-up; benchmark report | `templates/performance-investigation.md`, `templates/benchmark-report.md` |
 | Worked examples | `examples/worked-examples.md` |
-| Book tags, chapters read, skipped items with owners, source issues | `sources.md` |
 
 ## Related skills
 

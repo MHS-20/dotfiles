@@ -5,7 +5,7 @@ description: "Use when adding or reshaping classes, interfaces or hierarchies, d
 
 # Object Design
 
-The standard in one sentence: **give each object one clear role, let it be created only in a valid state, make it hide its data behind behavior that clients need, and wire objects so the parts that change often depend on the parts that change rarely, never the reverse.** [ODSG ch. 2–4; CA ch. 8, 11]
+The standard in one sentence: **give each object one clear role, let it be created only in a valid state, make it hide its data behind behavior that clients need, and wire objects so the parts that change often depend on the parts that change rarely, never the reverse.**
 
 Everyday short forms of these rules live in **code-quality** (`objects-and-data.md`, `dependencies-and-coupling.md`, `design-patterns-when-not.md`). This skill holds the depth: the roles, the trade-offs, the special cases and the full pattern catalog.
 
@@ -20,29 +20,29 @@ Not for: naming, function length, comments, error-handling style (**code-quality
 
 ## Core rules
 
-1. **Know the role of every object.** Services (do work; created once, immutable), entities (identity + lifecycle; mutable through commands), value objects (immutable, wrap primitives with meaning), DTOs (data at the edges, no invariants), events, read models. Rules differ by role; a class that mixes roles is a hybrid. [ODSG ch. 2, 4, 10; CC2 ch. 12]
-2. **Objects are valid from birth to death.** Constructors take every required value, validate (together when related) and only assign. Every modifier keeps the object valid and checks that the state transition is allowed. [ODSG ch. 2–4; CCC ch. 3; CCo ch. 6]
-3. **Inject dependencies through the constructor; pass task data as method arguments.** No service locators, no optional dependencies (use a null implementation), no setters that reconfigure a service after creation. [ODSG ch. 2, 7]
-4. **Expose behavior, not data.** Add a getter only when a non-test client needs the information; prefer a smarter query or moving the decision into the object (tell, don't ask). Never return a mutable internal. [CC2 ch. 12; ODSG ch. 6; CCC ch. 3; RG Feature Envy]
-5. **Separate queries from commands.** Queries return one type and change nothing; commands are imperative, return nothing, and push secondary effects to events. [ODSG ch. 6–7]
-6. **Immutable unless it models change.** Services and values are immutable; entities change only through command methods; modifiers on values return a valid new copy. [ODSG ch. 4; CCC ch. 3; RG Change Reference to Value]
-7. **SRP means one actor, not one method.** Separate code that different people ask to change for different reasons; don't split code that always changes together. [CA ch. 7; CC2 ch. 13, 19]
-8. **Depend on abstractions only where something is volatile or crosses a boundary.** Domain objects stay concrete; repositories, external services, clocks and frameworks get an interface named after what the application needs. [CA ch. 11; CC2 ch. 19, 26; ODSG ch. 6, 10]
-9. **Subtypes must be substitutable.** If a client would need an `if` to tell a subtype apart, it isn't a subtype: use composition. [CA ch. 9; CC2 ch. 19; CCo ch. 6; RG Refused Bequest]
-10. **Prefer composition; inherit only for a real type hierarchy.** Classes final by default, data private, parents abstract, shallow trees, no subclassing just to reuse code or to change a framework's behavior. [GoF ch. 1; ODSG ch. 9; CCC ch. 19; CCo ch. 6]
-11. **Choose polymorphism or a switch by what changes more often.** New types → polymorphism, created by one switch at the edge. New operations over stable types → functions over data, or Visitor. [CC2 ch. 12; GoF ch. 2, 28; RG Switch Statements]
-12. **Model absence on purpose.** An empty collection, a null object that is correct for every caller, a real "unknown" object, or an `Option`; never an ambiguous null or a magic value. [CCC ch. 15; RG Introduce Null Object; GCBC ch. 6]
-13. **A pattern needs a named problem and an accepted cost.** Name the aspect that varies and the cost the pattern adds (indirection, more objects, harder debugging); generalize after about three real cases. [GoF ch. 1; ODSG ch. 7, 9; CCC ch. 19; SGS ch. 9]
-14. **Dependencies point inward, toward business rules.** Entities know nothing of use cases; use cases know nothing of web, database or framework; simple data structures cross boundaries, never entities or DB rows. [CA ch. 20, 22; ODSG ch. 8, 10]
-15. **Change structure, not code.** Extend behavior by adding or swapping objects (a new strategy, a decorator, a listener) rather than editing or subclassing existing classes; count how many existing classes each feature forced you to open. [ODSG ch. 9; CC2 ch. 13; CA ch. 8]
+1. **Know the role of every object.** Services (do work; created once, immutable), entities (identity + lifecycle; mutable through commands), value objects (immutable, wrap primitives with meaning), DTOs (data at the edges, no invariants), events, read models. Rules differ by role; a class that mixes roles is a hybrid.
+2. **Objects are valid from birth to death.** Constructors take every required value, validate (together when related) and only assign. Every modifier keeps the object valid and checks that the state transition is allowed.
+3. **Inject dependencies through the constructor; pass task data as method arguments.** No service locators, no optional dependencies (use a null implementation), no setters that reconfigure a service after creation.
+4. **Expose behavior, not data.** Add a getter only when a non-test client needs the information; prefer a smarter query or moving the decision into the object (tell, don't ask). Never return a mutable internal.
+5. **Separate queries from commands.** Queries return one type and change nothing; commands are imperative, return nothing, and push secondary effects to events.
+6. **Immutable unless it models change.** Services and values are immutable; entities change only through command methods; modifiers on values return a valid new copy.
+7. **SRP means one actor, not one method.** Separate code that different people ask to change for different reasons; don't split code that always changes together.
+8. **Depend on abstractions only where something is volatile or crosses a boundary.** Domain objects stay concrete; repositories, external services, clocks and frameworks get an interface named after what the application needs.
+9. **Subtypes must be substitutable.** If a client would need an `if` to tell a subtype apart, it isn't a subtype: use composition.
+10. **Prefer composition; inherit only for a real type hierarchy.** Classes final by default, data private, parents abstract, shallow trees, no subclassing just to reuse code or to change a framework's behavior.
+11. **Choose polymorphism or a switch by what changes more often.** New types → polymorphism, created by one switch at the edge. New operations over stable types → functions over data, or Visitor.
+12. **Model absence on purpose.** An empty collection, a null object that is correct for every caller, a real "unknown" object, or an `Option`; never an ambiguous null or a magic value.
+13. **A pattern needs a named problem and an accepted cost.** Name the aspect that varies and the cost the pattern adds (indirection, more objects, harder debugging); generalize after about three real cases.
+14. **Dependencies point inward, toward business rules.** Entities know nothing of use cases; use cases know nothing of web, database or framework; simple data structures cross boundaries, never entities or DB rows.
+15. **Change structure, not code.** Extend behavior by adding or swapping objects (a new strategy, a decorator, a listener) rather than editing or subclassing existing classes; count how many existing classes each feature forced you to open.
 
-Where the books disagree (DIP strictness, bijection vs role-specific models, DTOs, empty hooks, inheritance depth thresholds), the reference files state both sides and an **Apply** line.
+Where the guidance conflicts (DIP strictness, bijection vs role-specific models, DTOs, empty hooks, inheritance depth thresholds), the reference files state both sides and an **Apply** line.
 
 ## Workflow
 
 1. **Name the roles.** For each class you add or touch, say which role it plays (rule 1). If one class plays two roles, split it or say why not.
-2. **Find the axis of change.** Ask who requests changes to this code and what will vary (new types? new operations? new providers?). That decides SRP splits, polymorphism vs switch, and where an interface goes. [CA ch. 7; GoF ch. 1 "Designing for Change"]
-3. **Design construction and wiring.** Constructor arguments, named constructors, where objects get created (one composition root / `main`). [CA ch. 26; ODSG ch. 2–3]
+2. **Find the axis of change.** Ask who requests changes to this code and what will vary (new types? new operations? new providers?). That decides SRP splits, polymorphism vs switch, and where an interface goes.
+3. **Design construction and wiring.** Constructor arguments, named constructors, where objects get created (one composition root / `main`).
 4. **Design the methods** as queries or commands, with domain names and specific types.
 5. **Pick a pattern only now**, from `references/patterns-catalog.md`, by the problem it solves; read its pitfalls.
 6. **Check** with `checklists/class-design-review.md` before reporting done or approving a diff.
@@ -72,4 +72,3 @@ Where the books disagree (DIP strictness, bijection vs role-specific models, DTO
 - **design-decisions**: component and service boundaries, granularity, data ownership, API contracts, trade-off analysis, design docs and ADRs.
 - **distributed-systems**: sagas, consistency, messaging, service decomposition mechanics (aggregates as the unit of ownership: `references/service-decomposition.md` §4).
 
-Sources and chapter mapping: `sources.md`. Change history: `CHANGELOG.md`.

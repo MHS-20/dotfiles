@@ -4,36 +4,36 @@ Use this when the question is about how the team reviews: setting up or fixing a
 
 **Contents:** Setting up a process · Roles and their contracts · Team working agreement · How reviews go wrong · Delays and their fixes · Loopholes and metrics · Emergencies · Approvals at scale · Style guides and readability · Pairing and mobbing
 
-*Scope caveat:* none of this is one-size-fits-all; adapt to the team. Solo developers have no use for most of it. [LGTM ch. 1]
+*Scope caveat:* none of this is one-size-fits-all; adapt to the team. Solo developers have no use for most of it.
 
-## Setting up a process [LGTM ch. 1, 3]
+## Setting up a process
 
-- **Start with a conversation, not a mandate.** Teams aren't against review; they're against its annoyances, such as delays, unfairness, manual steps and unkind feedback. Invite everyone: developers, leads, and managers who enforce the process. [LGTM ch. 1]
-- **Human review complements CI; it doesn't replace it, and CI doesn't replace review.** CI checks what machines can. Reviewers check what needs context and domain knowledge. [LGTM ch. 1; SE@Google ch. 8]
-- **Review and testing find different defects; do both.** Reviewers catch unclear error messages, hard-coded values, missing comments and duplicated patterns that tests never will, and people check their work harder when they know it will be read. In the data McConnell cites, inspections found ~55–60% of defects versus ~30–35% for unit or integration testing alone; review of one-line maintenance changes cut their error rate from 55% to 2%. [CCo ch. 21]
-- **Watch the two ways defects get through:** low *coverage* (changes skip review) and low *participation* (reviews happen but are lax). [LGTM ch. 1]
-- **Pick explicit goals.** Start with codebase stability and maintainability; add recordkeeping (clear PRs) second. [LGTM ch. 3]
+- **Start with a conversation, not a mandate.** Teams aren't against review; they're against its annoyances, such as delays, unfairness, manual steps and unkind feedback. Invite everyone: developers, leads, and managers who enforce the process.
+- **Human review complements CI; it doesn't replace it, and CI doesn't replace review.** CI checks what machines can. Reviewers check what needs context and domain knowledge.
+- **Review and testing find different defects; do both.** Reviewers catch unclear error messages, hard-coded values, missing comments and duplicated patterns that tests never will, and people check their work harder when they know it will be read. In the data McConnell cites, inspections found ~55–60% of defects versus ~30–35% for unit or integration testing alone; review of one-line maintenance changes cut their error rate from 55% to 2%.
+- **Watch the two ways defects get through:** low *coverage* (changes skip review) and low *participation* (reviews happen but are lax).
+- **Pick explicit goals.** Start with codebase stability and maintainability; add recordkeeping (clear PRs) second.
   - *Finding bugs* is a contested goal. Most review comments aren't about defects, but review does catch bugs that tests miss. It is redundant only when every line is already reviewed live (strict pairing or mobbing) or when automation already catches most bugs.
   - *Mentoring* fails when one senior is the only mentor.
   - *Knowledge sharing:* document the why, not the how. Have people who know an area review newcomers' changes in it. Add newcomers as informational (optional) reviewers for 2–4 months before giving them approval rights.
-- **Grow a team checklist from your own defect data.** Record what kinds of problems reviews find; put the frequent ones on a checklist of at most one page; add new kinds and drop ones that stop occurring. [CCo ch. 21]
-- **Review rate and session length.** Reading too fast misses defects: start around 150–200 non-comment lines per hour for application code (slower for systems code), keep sessions under about two hours, and track your own rates rather than trusting these numbers. Most defects (~90% in one AT&T study) are found by individual reading before any meeting, so asynchronous reading by two or more reviewers is efficient; a meeting adds little unless it is structured. [CCo ch. 21]
-- **Formal inspections for the high-stakes code.** For critical modules, a structured inspection (prepared reviewers with a checklist, a moderator who isn't the author, a scribe, defect-finding only with no solution debates, a written defect list, verified follow-up) finds more than an informal walk-through. Informal walk-throughs are cheapest to run but weakest; if a work product doesn't justify a structured review, it doesn't justify a meeting: use asynchronous reading. Optionally give reviewers perspectives (maintainer, tester, security) or scenarios ("which requirement does this not meet?"). [CCo ch. 21]
-- **Use a hybrid system.** A review tool keeps the record and runs automation. Synchronous review (in person, pairing) is faster for mentoring but leaves no record unless someone writes it down. A tool is required once the team has more than one location, more than about five people, several codebases, or several teams in one codebase. [LGTM ch. 2]
-- **Write down four guidelines,** then pilot them on small changes: [LGTM ch. 3]
+- **Grow a team checklist from your own defect data.** Record what kinds of problems reviews find; put the frequent ones on a checklist of at most one page; add new kinds and drop ones that stop occurring.
+- **Review rate and session length.** Reading too fast misses defects: start around 150–200 non-comment lines per hour for application code (slower for systems code), keep sessions under about two hours, and track your own rates rather than trusting these numbers. Most defects (~90% in one AT&T study) are found by individual reading before any meeting, so asynchronous reading by two or more reviewers is efficient; a meeting adds little unless it is structured.
+- **Formal inspections for the high-stakes code.** For critical modules, a structured inspection (prepared reviewers with a checklist, a moderator who isn't the author, a scribe, defect-finding only with no solution debates, a written defect list, verified follow-up) finds more than an informal walk-through. Informal walk-throughs are cheapest to run but weakest; if a work product doesn't justify a structured review, it doesn't justify a meeting: use asynchronous reading. Optionally give reviewers perspectives (maintainer, tester, security) or scenarios ("which requirement does this not meet?").
+- **Use a hybrid system.** A review tool keeps the record and runs automation. Synchronous review (in person, pairing) is faster for mentoring but leaves no record unless someone writes it down. A tool is required once the team has more than one location, more than about five people, several codebases, or several teams in one codebase.
+- **Write down four guidelines,** then pilot them on small changes:
   1. **Workflow:** what starts a review → how it's requested → what reviewers do → how feedback is addressed → the sign-off condition → the end point (merge, deploy to QA).
   2. **Review focus:** complexity, consistency, conventions, cross-platform needs, documentation (blocking?), error handling, naming, resource management, scalability, security, tests (are coverage-only tests accepted?).
   3. **Blocking vs. non-blocking** (defaults in `writing-comments.md`). Reserve blocking for problems that truly affect functionality or security. Settle new cases at the retro.
   4. **Approval policy:** who may approve (ideally everyone; an informational reviewer who approves is "on the hook to fix it"), and how many approvals (next item).
-- **Require at least two approvals.** Changes that affect the whole team (the working agreement, an API version migration) need every core member to approve. [LGTM ch. 3]
-  - *Special case:* reviewers from other teams added only to make up the number lack context and buy-in, and tend to pass the review on to someone else. Add outsiders for their knowledge, not as headcount. [LGTM ch. 3]
-- **Match the strictness to the team.** A long-stable team with trust and strong CI can loosen the process. High turnover, mixed skill levels, a regulated industry or repeated production fires call for a stricter one. [LGTM ch. 2]
-- **Refine: Discussion → Decision → Dissemination,** "discussed by all, decided by all, and disseminated to all". [LGTM ch. 3]
+- **Require at least two approvals.** Changes that affect the whole team (the working agreement, an API version migration) need every core member to approve.
+  - *Special case:* reviewers from other teams added only to make up the number lack context and buy-in, and tend to pass the review on to someone else. Add outsiders for their knowledge, not as headcount.
+- **Match the strictness to the team.** A long-stable team with trust and strong CI can loosen the process. High turnover, mixed skill levels, a regulated industry or repeated production fires call for a stricter one.
+- **Refine: Discussion → Decision → Dissemination,** "discussed by all, decided by all, and disseminated to all".
   - Checkpoints: end of a sprint, a feature or a project; end of the year (required); after a production outage ("should the review have caught part of the root cause?").
   - Dissemination: update the working agreement → reconfigure the tools → update the automation → announce it → remind people kindly.
   - Remove a manual check only when the automation fully covers it.
 
-## Roles and their contracts [LGTM ch. 2]
+## Roles and their contracts
 
 **Reviewer**
 - Leave your ego at the door, and focus on the code.
@@ -57,7 +57,7 @@ Use this when the question is about how the team reviews: setting up or fixing a
 - Stop bottlenecks early.
 - Treat review as part of development, not extra work.
 
-## Team working agreement [LGTM ch. 4]
+## Team working agreement
 
 A team working agreement (TWA) "transforms implicit social expectations into explicit enforceable ones". Template: `templates/team-working-agreement.md`.
 - **Automate first; the TWA covers what tools can't enforce.**
@@ -77,7 +77,7 @@ A team working agreement (TWA) "transforms implicit social expectations into exp
 - **Code of conduct:** "make the review about the code, not your colleague".
 - **Consequences next to each policy, and actually enforced.** Self-approval outside an emergency → approval rights revoked. Harsh comments → a documented record. Repeatedly missed response times → reminders, then escalation.
 
-## How reviews go wrong [LGTM ch. 7]
+## How reviews go wrong
 
 | Problem | Looks like | Fix |
 |---|---|---|
@@ -86,7 +86,7 @@ A team working agreement (TWA) "transforms implicit social expectations into exp
 | **Shape-shifting** | Stacked PRs, new commits pushed mid-review | Atomic PRs, Draft state until done |
 | **Stringent** | Manual gates, one person must approve everything, too many steps ("people will work around the process") | Automate checks, spread approval rights |
 
-## Delays and their fixes [LGTM ch. 4, 8]
+## Delays and their fixes
 
 - **Only one senior can review.**
   - Let anyone on the team approve, backed by CI, tests, easy rollback and a blameless culture.
@@ -97,11 +97,11 @@ A team working agreement (TWA) "transforms implicit social expectations into exp
 - **Too many files or too big a feature.** Split it during planning; a big feature PR points to a gap in planning or acceptance criteria. If it's too late:
   - the author guides the reviewer (what's critical, what's low-risk, the order to read in), or
   - the team holds an impromptu mob review, which at least means everyone knows the code when it breaks.
-- **Endless back-and-forth.** After a few days stalled, or more than about 10 comments on one point, move to a direct conversation or a short pairing session, then bookend it on the PR. [LGTM ch. 4, 8, 11]
+- **Endless back-and-forth.** After a few days stalled, or more than about 10 comments on one point, move to a direct conversation or a short pairing session, then bookend it on the PR.
 - **Repeated rework.** Clarify the design and acceptance criteria before coding, and use review milestones for newcomers.
-- **Too much discussion during review in general.** Hold earlier design discussions and write clearer tickets. The more that's settled before the PR, the less review becomes the bottleneck. [LGTM ch. 4]
+- **Too much discussion during review in general.** Hold earlier design discussions and write clearer tickets. The more that's settled before the PR, the less review becomes the bottleneck.
 
-## Loopholes and metrics [LGTM ch. 5, 9]
+## Loopholes and metrics
 
 - **Undefined process.** Write down the actual workflow:
   - Who reviews?
@@ -111,16 +111,16 @@ A team working agreement (TWA) "transforms implicit social expectations into exp
   Then collect notes for a few sprints and fix the weak spots together.
 - **"No time for reviews."** Make PRs smaller and budget review time in planning. The usual cause is incentives tied to deployment counts or new features.
 - **Tool misconfiguration.** Check that settings (no self-approval, minimum approvers, required checks) match what the team believes is enforced. Every process change gets a separate task to update the tool configuration.
-- **Gate checks** before human review: lint, formatting, static analysis, security scans, secrets and sensitive-data scans, and a coverage threshold. A failing gate marks the PR "broken" and reviewers can ignore it. Add gates one at a time and keep only those that help. [LGTM ch. 5]
-- **Reminders:** a new PR, a PR not reviewed after 24 h (then daily), new comments. [LGTM ch. 5]
+- **Gate checks** before human review: lint, formatting, static analysis, security scans, secrets and sensitive-data scans, and a coverage threshold. A failing gate marks the PR "broken" and reviewers can ignore it. Add gates one at a time and keep only those that help.
+- **Reminders:** a new PR, a PR not reviewed after 24 h (then daily), new comments.
 - **No feedback culture.** Leads model being open to feedback; developers ask for feedback on their own work.
 - **Approval-driven metrics.** "If there's a metric, there's almost certainly a way to abuse it."
   - Use metrics as signals and team-level trends, never as individual targets. Reward team results.
   - Read each metric both ways. High *churn* means either over-strict reviews or unclear code. Slow *review time* means bottlenecks, big PRs or unclear requirements. Low *participation* means uneven workload or disengagement. Big *PR size* means unclear tickets.
   - Check the context before judging a person (sick days, unusually small PRs that week).
-- **Never use review findings in performance appraisals,** and keep managers out of technical reviews (they get the summary). Once people feel they are being evaluated, reviews turn political and defects get hidden. [CCo ch. 21]
+- **Never use review findings in performance appraisals,** and keep managers out of technical reviews (they get the summary). Once people feel they are being evaluated, reviews turn political and defects get hidden.
 
-## Emergencies [LGTM ch. 2, 9, 10]
+## Emergencies
 
 An emergency playbook is a strategy for bypassing the process. A runbook is a step list for one task; the playbook is not that. Make the playbook **deliberately tedious**: worth it in a real emergency, unappealing otherwise.
 - **Strict decision tree** with few "yes" paths:
@@ -140,7 +140,7 @@ An emergency playbook is a strategy for bypassing the process. A runbook is a st
   - Analyze how well the procedure itself worked.
 - Template section: `templates/team-working-agreement.md` → *Emergency playbook*.
 
-## Approvals at scale [SE@Google ch. 3, 9]
+## Approvals at scale
 
 - Separate the questions:
   - Is the code correct and understandable? (any peer)
@@ -150,15 +150,15 @@ An emergency playbook is a strategy for bypassing the process. A runbook is a st
   One person can cover all three.
 - **Readability approval** at Google: a language-certified reviewer approves idiomatic use. Certified authors approve their own code for this check.
   - *Costs:* teams without a certified member need outside reviewers, authors face extra rounds, and the process scales only linearly with headcount. The trade is short-term review latency for long-term consistency and expertise.
-  - Code that is short-lived and can't reach production is exempt. [SE@Google ch. 3]
+  - Code that is short-lived and can't reach production is exempt.
 - Keep a CODEOWNERS/OWNERS file so the right reviewer is found automatically.
 - Expect a first response within about one working day.
 
-## Style guides and readability [SE@Google ch. 8]
+## Style guides and readability
 
 - **Each rule must advance a stated goal.** Ask "why does this go in the guide?", not "what rules should we have?".
 - **Rules must pull their weight.** Leave out the self-evident. Don't add a rule because one or two people get something wrong. A tool-enforced rule costs almost nothing to follow; a memorized one does.
-- **Three kinds of rules:** avoiding dangers, enforcing best practices, ensuring consistency. For the consistency kind, "the important bit ... is not what we've chosen ... so much as the fact that we have chosen". That ends bikeshedding.
+- **Three kinds of rules:** avoiding dangers, enforcing best practices, ensuring consistency. For the consistency kind, "the important bit... is not what we've chosen... so much as the fact that we have chosen". That ends bikeshedding.
 - **Prefer the community's standard** once code lives long or may be open-sourced. Internal consistency wins only for small, self-contained, short-lived efforts.
 - **Record the reasoning with each rule.** Revisit a rule when the language changes, when people work to get around it, or when enforcing it gets burdensome.
 - **Fence in new language features first, then widen** as real use cases come in.
@@ -168,7 +168,7 @@ An emergency playbook is a strategy for bypassing the process. A runbook is a st
   - Don't auto-reject PRs on a line count. A one-line change across hundreds of files can be easy to review, while a 20-line change can be hard.
 - **Formatter in presubmit:** submission is rejected if the formatter would change anything. Formatting then disappears from review.
 
-## Pairing and mobbing [LGTM ch. 11, 12]
+## Pairing and mobbing
 
 - **Do both: pairing and mobbing don't replace review.** Pairing finds the best solution; review tells the whole team what changed. Pairs and mobs miss four things:
   - **No record.** Context stays in the heads of the people in the room, and fades.
@@ -178,7 +178,7 @@ An emergency playbook is a strategy for bypassing the process. A runbook is a st
 
   The follow-up review can be shorter and targeted: key decisions seen with fresh eyes, fit with the codebase, standards, and the written "why".
 - **Use pairing inside review** to break a stalled feedback loop. Pairing also catches "this needs a rewrite" before a deadline forces a bad merge.
-- **Make pairing work:** settle the coding standard first so pairs don't argue style; the navigator stays active (thinking ahead, testing, design), not watching; match pace; don't force pairs who don't get along; don't pair two people new to pairing; rotate pairs and tasks to spread knowledge. Pairing costs roughly 10–25% more effort but shortened schedules by about 45% in the reports McConnell cites; quality is comparable to inspections. [CCo ch. 21]
+- **Make pairing work:** settle the coding standard first so pairs don't argue style; the navigator stays active (thinking ahead, testing, design), not watching; match pace; don't force pairs who don't get along; don't pair two people new to pairing; rotate pairs and tasks to spread knowledge. Pairing costs roughly 10–25% more effort but shortened schedules by about 45% in the reports McConnell cites; quality is comparable to inspections.
 - **Pair on** critical systems and core libraries, unclear complex problems, new architecture, complex refactors and experiments. **Don't pair on** routine or boilerplate work, where it is "too expensive".
 - **Mob on the unfamiliar:**
   - a new service

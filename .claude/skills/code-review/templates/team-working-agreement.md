@@ -1,6 +1,6 @@
 # Team Working Agreement: code review
 
-<!-- Source: LGTM ch. 3, 4, 10; SE@Google ch. 8. Keep this file in its own repo; changes via PR approved by every member. Fill in the <> parts; delete what the team doesn't need. -->
+<!-- 3, 4, 10; SE@Google ch. 8. Keep this file in its own repo; changes via PR approved by every member. Fill in the <> parts; delete what the team doesn't need. -->
 
 Version: <n> · Last refined: <date> · Next checkpoint: <end of sprint / quarter / year>
 

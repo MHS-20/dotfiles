@@ -5,9 +5,9 @@ description: "Use for CI/CD, deployments, rollouts and rollback, feature flags, 
 
 # DevOps and SRE
 
-The standard in one sentence: **decide how reliable a service must be with users' needs and an error budget, make every change small, automated, gradual and reversible, detect user pain with symptom-based alerts on SLOs, mitigate first and learn blamelessly, engineer away toil instead of scaling people, prove recovery by drilling it, keep everything that defines production in version control, and adopt only the minimum effective dose of process and platform for the team's stage.** [SRE ch. 1, 3–6; SRW ch. 2, 5; Acc ch. 2, 4, 7; DOH ch. 12; FDSD ch. 1]
+The standard in one sentence: **decide how reliable a service must be with users' needs and an error budget, make every change small, automated, gradual and reversible, detect user pain with symptom-based alerts on SLOs, mitigate first and learn blamelessly, engineer away toil instead of scaling people, prove recovery by drilling it, keep everything that defines production in version control, and adopt only the minimum effective dose of process and platform for the team's stage.**
 
-Bar: a strict senior SRE or platform engineer at a top company. Every recommendation carries numbers (targets, windows, burn rates, rollout stages, soak times, capacity, budget cost) and names its failure mode (bad push, config push, cascading overload, silent data loss, alert fatigue, drift). No dogma: not every service needs 99.99%, Kubernetes, a service mesh, canary analysis or a separate SRE team; a three-person startup with twelve microservices is "paying a massive cost to solve problems they don’t have". [FDSD ch. 1; SRE ch. 3; CDep ch. 4; BM ch. 8]
+Bar: a strict senior SRE or platform engineer at a top company. Every recommendation carries numbers (targets, windows, burn rates, rollout stages, soak times, capacity, budget cost) and names its failure mode (bad push, config push, cascading overload, silent data loss, alert fatigue, drift). No dogma: not every service needs 99.99%, Kubernetes, a service mesh, canary analysis or a separate SRE team; a three-person startup with twelve microservices is "paying a massive cost to solve problems they don’t have".
 
 ## When this applies
 
@@ -26,21 +26,21 @@ Not for: timeouts, retries, idempotency, circuit breakers, consistency (**distri
 
 ## Core rules
 
-1. **Set reliability targets from users, never 100%.** SLIs as good/total events measured close to users; targets below what dependencies and users can perceive; error budget = 1 − SLO, owned jointly by product, dev and ops. [SRE ch. 3–4; SRW ch. 2] → `references/slos-and-error-budgets.md`
-2. **Let the error budget decide release pace.** Written, signed policy: within budget ship; budget for the trailing four weeks exhausted → halt all but P0 and security fixes; a single incident over 20% of budget gets a postmortem with a P0 action. [SRW ch. 2, App. B; SRE ch. 3] → `slos-and-error-budgets.md` §6–7
-3. **Page only on urgent, actionable, user-visible symptoms.** Multiwindow multi-burn-rate SLO alerts (14.4× over 1 h / 6× over 6 h page; 1× over 3 days ticket), no `for:` on SLO alerts; causes go to dashboards or tickets; every alert has a runbook. [SRE ch. 6; SRW ch. 5, 8] → `references/alerting-and-on-call.md`
-4. **Keep on-call humane and bounded.** ≤ 2 incidents per shift, ≤ 50% ops work (target ⅓), rotations of 8 single-site or 5–6 per site across two, compensated, with builders on the pager. [SRE ch. 5, 11; SRW ch. 8] → `alerting-and-on-call.md` §8–9
-5. **In an incident, command first, mitigate before diagnosing.** Declare early; IC, ops, comms roles; live incident doc; roll back, drain or flag off as soon as you know where — "you only need to know the location of the root cause". [SRE ch. 13–14; SRW ch. 9] → `references/incident-response-and-postmortems.md`
-6. **Learn blamelessly and close the loop.** Postmortem for every significant incident, systems not people, specific numbers, owned and prioritized action items, searchable archive. [SRE ch. 15; SRW ch. 10; DOH ch. 18–19] → `incident-response-and-postmortems.md` §9–12
-7. **Engineer toil away; automate safely.** Measure toil; refuse, simplify, self-serve, then automate; idempotent automation with blast-radius caps, rate limits, halt on unknown state and a big red button. [SRE ch. 5, 7; SRW ch. 6, 10] → `references/toil-and-automation.md`
-8. **Integrate continuously on trunk; build once, promote.** Merge daily, < 3 short-lived branches, self-testing build ≤ 10 min, red build stops the line, flaky tests quarantined, the same immutable artifact (semver + SHA, never `latest`) promoted everywhere. [Acc ch. 4; DOH ch. 10–11; BM ch. 7; SEG ch. 23] → `references/ci-cd-pipelines.md`
-9. **Replace external approval with peer review plus an automated pipeline.** CABs are "negatively correlated with tempo and stability"; segregation of duties via recorded review and pipeline-only production changes. [Acc ch. 7; DOH ch. 23] → `ci-cd-pipelines.md` §8
-10. **Make every change small, gradual and reversible.** ~70% of outages are changes: progressive rollouts with SLI gates (0.1% → 1% → 10% → 100%, or canary region first), config treated like code, deploy separated from release by flags, N/N+1 compatibility and expand–contract for schemas, roll back first. [SRE ch. 1, 17, App. B; SRW ch. 14, 16; CDep ch. 3, 10] → `references/deployment-strategies-and-release-safety.md`
-11. **Everything that defines production lives in version control and is applied by automation.** Declarative IaC with reviewed plans, immutable infrastructure, config validated at commit, GitOps reconciliation with drift detection, no manual changes. [Acc ch. 4; DOH ch. 9; FDSD ch. 2, 5; GOK ch. 1–3; SRW ch. 14–15] → `references/infrastructure-as-code-and-gitops.md`
-12. **Instrument for questions you'll need to answer.** Golden signals per service and dependency, histograms not averages, low-cardinality labels, structured logs with correlation IDs, black-box probes, change annotations, monitoring that outlives what it monitors. [SRE ch. 6, 10; SRW ch. 4; BM ch. 10; LiA] → `references/observability.md`
-13. **Plan capacity with numbers and test the limits.** Forecast demand, N+2 per region, bounded autoscaling with an override, load tests to the breaking point, overload behavior as a requirement, chaos and DR drills on a schedule. [SRE ch. 18, 21–22, 27; SRW ch. 11–12; DOH ch. 19] → `references/capacity-and-load-testing.md`
-14. **Design for recovery, not backups.** RPO/RTO per dataset, defense in depth (soft delete, backups, validators), 3-2-1, restores tested end to end and alerted on; replication is not recoverability. [SRE ch. 26; FDSD ch. 9] → `references/backups-and-disaster-recovery.md`
-15. **Measure delivery with DORA, run platforms as products, adopt the minimum effective dose.** Lead time, deploy frequency, restore time, change fail rate — per team, never as a weapon; thinnest viable platform earned by usability; PaaS before Kubernetes; incremental adoption. [Acc ch. 2; DOH ch. 8; TT ch. 5; FDSD ch. 1] → `references/delivery-metrics-and-culture.md`, `references/platform-and-cluster-operations.md`
+1. **Set reliability targets from users, never 100%.** SLIs as good/total events measured close to users; targets below what dependencies and users can perceive; error budget = 1 − SLO, owned jointly by product, dev and ops. → `references/slos-and-error-budgets.md`
+2. **Let the error budget decide release pace.** Written, signed policy: within budget ship; budget for the trailing four weeks exhausted → halt all but P0 and security fixes; a single incident over 20% of budget gets a postmortem with a P0 action. → `slos-and-error-budgets.md` §6–7
+3. **Page only on urgent, actionable, user-visible symptoms.** Multiwindow multi-burn-rate SLO alerts (14.4× over 1 h / 6× over 6 h page; 1× over 3 days ticket), no `for:` on SLO alerts; causes go to dashboards or tickets; every alert has a runbook. → `references/alerting-and-on-call.md`
+4. **Keep on-call humane and bounded.** ≤ 2 incidents per shift, ≤ 50% ops work (target ⅓), rotations of 8 single-site or 5–6 per site across two, compensated, with builders on the pager. → `alerting-and-on-call.md` §8–9
+5. **In an incident, command first, mitigate before diagnosing.** Declare early; IC, ops, comms roles; live incident doc; roll back, drain or flag off as soon as you know where — "you only need to know the location of the root cause". → `references/incident-response-and-postmortems.md`
+6. **Learn blamelessly and close the loop.** Postmortem for every significant incident, systems not people, specific numbers, owned and prioritized action items, searchable archive. → `incident-response-and-postmortems.md` §9–12
+7. **Engineer toil away; automate safely.** Measure toil; refuse, simplify, self-serve, then automate; idempotent automation with blast-radius caps, rate limits, halt on unknown state and a big red button. → `references/toil-and-automation.md`
+8. **Integrate continuously on trunk; build once, promote.** Merge daily, < 3 short-lived branches, self-testing build ≤ 10 min, red build stops the line, flaky tests quarantined, the same immutable artifact (semver + SHA, never `latest`) promoted everywhere. → `references/ci-cd-pipelines.md`
+9. **Replace external approval with peer review plus an automated pipeline.** CABs are "negatively correlated with tempo and stability"; segregation of duties via recorded review and pipeline-only production changes. → `ci-cd-pipelines.md` §8
+10. **Make every change small, gradual and reversible.** ~70% of outages are changes: progressive rollouts with SLI gates (0.1% → 1% → 10% → 100%, or canary region first), config treated like code, deploy separated from release by flags, N/N+1 compatibility and expand–contract for schemas, roll back first. → `references/deployment-strategies-and-release-safety.md`
+11. **Everything that defines production lives in version control and is applied by automation.** Declarative IaC with reviewed plans, immutable infrastructure, config validated at commit, GitOps reconciliation with drift detection, no manual changes. → `references/infrastructure-as-code-and-gitops.md`
+12. **Instrument for questions you'll need to answer.** Golden signals per service and dependency, histograms not averages, low-cardinality labels, structured logs with correlation IDs, black-box probes, change annotations, monitoring that outlives what it monitors. → `references/observability.md`
+13. **Plan capacity with numbers and test the limits.** Forecast demand, N+2 per region, bounded autoscaling with an override, load tests to the breaking point, overload behavior as a requirement, chaos and DR drills on a schedule. → `references/capacity-and-load-testing.md`
+14. **Design for recovery, not backups.** RPO/RTO per dataset, defense in depth (soft delete, backups, validators), 3-2-1, restores tested end to end and alerted on; replication is not recoverability. → `references/backups-and-disaster-recovery.md`
+15. **Measure delivery with DORA, run platforms as products, adopt the minimum effective dose.** Lead time, deploy frequency, restore time, change fail rate — per team, never as a weapon; thinnest viable platform earned by usability; PaaS before Kubernetes; incremental adoption. → `references/delivery-metrics-and-culture.md`, `references/platform-and-cluster-operations.md`
 
 ## Workflow
 
@@ -70,7 +70,7 @@ In a review, treat these as blockers: changes that can't be rolled back without 
 | Three pillars; stdout logging; log-derived metrics; pull vs push; retention | `observability.md` §12 |
 | CFR in the construct; productivity metrics; withdrawing SRE support; MTTR vs MTBF | `delivery-metrics-and-culture.md` §10 |
 | Health-check depth; Kubernetes by default; one vs many clusters; mandate vs earn the platform | `platform-and-cluster-operations.md` §10 |
-| Error budgets vs safety-critical systems: "When the stakes are high, a conservative approach to achieving high reliability is warranted." [SRE ch. 33] | Apply: use budgets where failure costs money or time; where lives are at risk, use conservative engineering and hard gates instead. |
+| Error budgets vs safety-critical systems: "When the stakes are high, a conservative approach to achieving high reliability is warranted." | Apply: use budgets where failure costs money or time; where lives are at risk, use conservative engineering and hard gates instead. |
 
 ## References
 
@@ -100,7 +100,6 @@ In a review, treat these as blockers: changes that can't be rolled back without 
 | `templates/postmortem.md` | Blameless postmortem |
 | `templates/ops-review.md` | Weekly ops review agenda |
 | `examples/worked-examples.md` | Burn-rate math, budget prioritization, canary sizing, staged rollout, zero-downtime rename, capacity math, pager overload, postmortem, platform choice |
-| `sources.md` | Books, who read what, skipped items with owners, source issues |
 
 ## Related skills
 

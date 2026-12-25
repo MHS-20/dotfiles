@@ -5,7 +5,7 @@ description: "Use when choosing between technical options (\"should we use X or 
 
 # Design Decisions
 
-The standard in one sentence: **state the problem and the measurable goal first, compare at least two real options plus "do nothing" on the trade-offs that matter here, with numbers where they can be measured, spend effort in proportion to how hard the decision is to reverse, and write down why, so the decision can be checked, revisited and not re-argued.** [FoSA ch. 1, 19; HP ch. 1, 15; SWEG ch. 25]
+The standard in one sentence: **state the problem and the measurable goal first, compare at least two real options plus "do nothing" on the trade-offs that matter here, with numbers where they can be measured, spend effort in proportion to how hard the decision is to reverse, and write down why, so the decision can be checked, revisited and not re-argued.**
 
 Bar: a strict senior reviewer at a top company. Production concerns are first-class, not appendix material: backward compatibility, rollout and rollback, failure modes, observability, cost, and performance with numbers. No dogma: every rule here has a "when not" or a stated disagreement.
 
@@ -21,25 +21,25 @@ Not for: class design, SOLID, GoF patterns, layers inside one service (**object-
 
 ## Core rules
 
-1. **Problem before solution.** Write who has the problem, the evidence, and a measurable goal; agree on it before discussing options. Teams that can't agree "are usually solving different problems". [LST ch. 7, 10; SWEG ch. 15]
-2. **Tie it to a business driver.** Cost, time to market, user satisfaction, or strategic position. Without one, the decision gets re-argued ("Groundhog Day") or shouldn't be made. [FoSA ch. 19; HP ch. 3]
-3. **Classify the door first.** Two-way doors get a quick decision; one-way doors (public contracts, data model, language, monolith ↔ services, cloud) get prototypes and a reversible first phase. Also weigh the blast radius of a later reversal. [SWEG ch. 25; PP Topic 11]
-4. **Design it twice.** Use at least two radically different options plus "do nothing", from a list that is mutually exclusive and collectively exhaustive (MECE). [PoSD ch. 11; HP ch. 15; LST ch. 4]
-5. **Untangle, then compare.** Find which dimensions are coupled (communication, consistency, coordination; *if X changes, must Y?*). Compare options in a table on the criteria that matter in this context, not every criterion that exists. [HP ch. 2, 15]
-6. **Numbers where measurable, stated scales where not.** Use tail latency along the call chain, rate × cost, bandwidth, connections, $/month and engineer-weeks. Turn the critical qualitative ratings into measurements with a spike before committing to a one-way door. [SMT ch. 1, 5; HP ch. 6–7, 15; SEG ch. 1]
-7. **Few characteristics, measured and guarded.** Pick about three driving "-ilities", define each objectively, scope them per quantum, and protect the important-but-not-urgent ones with fitness functions. Aim for the "least worst" architecture. [FoSA ch. 4–7; HP ch. 1]
-8. **Boundaries follow axes of change and the domain.** No dependency cycles; depend toward stability; one writer per piece of data; the API contract is not the storage schema. [CA ch. 13–17; HP ch. 6; SMT ch. 12]
-9. **Distribute only for a driver that needs it.** If the needs are maintainability, testability or deployability, try a modular monolith first; elasticity, fault isolation or differing characteristics justify separate deployables. Go service-based before fine-grained. Decide granularity with disintegrators vs integrators, not gut feel. [HP ch. 3–4, 7; FoSA ch. 8, 13]
-10. **Team structure is part of the design.** Conway's law: size each owned part to one team's cognitive load, and treat unexpected cross-team chatter as a boundary bug. [TT ch. 2–3, 6; CA ch. 15]
-11. **APIs are contracts you can't recall.** Design from consumer goals, paginate and wrap responses from day one, write an explicit compatibility policy, decide versioning before launch, and evolve with expand → migrate → contract. All observable behavior counts as contract (Hyrum's Law). [ADP ch. 2, 24; DWA ch. 2, 9; SMT ch. 12; SEG ch. 1]
-12. **Learn before you commit.** Use throwaway prototypes for one specific question, tracer bullets for an end-to-end skeleton you keep, and an MVP for product assumptions. Never ship a prototype. [PP Topic 12–13; CCo ch. 5; ACC ch. 3; SWEG ch. 15]
-13. **Look for second-order effects and structure.** Ask where the bottleneck moves, who else reads the data, and whether you are fixing an event or the structure that produces it (incentives, budgets, decision rights). [LST ch. 2–3, 9; SEG ch. 1, 6]
-14. **Decide, record, revisit.** Name the decider beforehand. Write an ADR in affirmative voice with consequences, compliance and a revisit trigger. Concede on two-way doors; supersede decisions rather than delete them; review outcomes after they bake. [FoSA ch. 19; SWEG ch. 15; HP ch. 11]
-15. **Production readiness is part of the design.** Every design states failure modes and fallbacks, timeouts from the SLA, rollout phases with health metrics, rollback (including data), observability, capacity at ~10×, and cost. [SWEG ch. 15; SMT ch. 2, 9; CCo ch. 3]
+1. **Problem before solution.** Write who has the problem, the evidence, and a measurable goal; agree on it before discussing options. Teams that can't agree "are usually solving different problems".
+2. **Tie it to a business driver.** Cost, time to market, user satisfaction, or strategic position. Without one, the decision gets re-argued ("Groundhog Day") or shouldn't be made.
+3. **Classify the door first.** Two-way doors get a quick decision; one-way doors (public contracts, data model, language, monolith ↔ services, cloud) get prototypes and a reversible first phase. Also weigh the blast radius of a later reversal.
+4. **Design it twice.** Use at least two radically different options plus "do nothing", from a list that is mutually exclusive and collectively exhaustive (MECE).
+5. **Untangle, then compare.** Find which dimensions are coupled (communication, consistency, coordination; *if X changes, must Y?*). Compare options in a table on the criteria that matter in this context, not every criterion that exists.
+6. **Numbers where measurable, stated scales where not.** Use tail latency along the call chain, rate × cost, bandwidth, connections, $/month and engineer-weeks. Turn the critical qualitative ratings into measurements with a spike before committing to a one-way door.
+7. **Few characteristics, measured and guarded.** Pick about three driving "-ilities", define each objectively, scope them per quantum, and protect the important-but-not-urgent ones with fitness functions. Aim for the "least worst" architecture.
+8. **Boundaries follow axes of change and the domain.** No dependency cycles; depend toward stability; one writer per piece of data; the API contract is not the storage schema.
+9. **Distribute only for a driver that needs it.** If the needs are maintainability, testability or deployability, try a modular monolith first; elasticity, fault isolation or differing characteristics justify separate deployables. Go service-based before fine-grained. Decide granularity with disintegrators vs integrators, not gut feel.
+10. **Team structure is part of the design.** Conway's law: size each owned part to one team's cognitive load, and treat unexpected cross-team chatter as a boundary bug.
+11. **APIs are contracts you can't recall.** Design from consumer goals, paginate and wrap responses from day one, write an explicit compatibility policy, decide versioning before launch, and evolve with expand → migrate → contract. All observable behavior counts as contract (Hyrum's Law).
+12. **Learn before you commit.** Use throwaway prototypes for one specific question, tracer bullets for an end-to-end skeleton you keep, and an MVP for product assumptions. Never ship a prototype.
+13. **Look for second-order effects and structure.** Ask where the bottleneck moves, who else reads the data, and whether you are fixing an event or the structure that produces it (incentives, budgets, decision rights).
+14. **Decide, record, revisit.** Name the decider beforehand. Write an ADR in affirmative voice with consequences, compliance and a revisit trigger. Concede on two-way doors; supersede decisions rather than delete them; review outcomes after they bake.
+15. **Production readiness is part of the design.** Every design states failure modes and fallbacks, timeouts from the SLA, rollout phases with health metrics, rollback (including data), observability, capacity at ~10×, and cost.
 
 ## Workflow
 
-1. **Size the process.** Is this a two-way door inside one team? Then a PR note is enough. Otherwise use an ADR, or a design doc for multi-team or one-way decisions (`templates/`). Choose the review flow: prototype → doc, doc → wait, doc ∥ build, or build → record. [SWEG ch. 15, 25; CCo ch. 5]
+1. **Size the process.** Is this a two-way door inside one team? Then a PR note is enough. Otherwise use an ADR, or a design doc for multi-team or one-way decisions (`templates/`). Choose the review flow: prototype → doc, doc → wait, doc ∥ build, or build → record.
 2. **Frame:** problem, evidence, business driver, capability requirements, life span, scale, glossary (`references/tradeoff-analysis.md` §2, `systems-thinking.md` §2).
 3. **Pick the driving characteristics** and their measures (`architecture-characteristics.md`).
 4. **Generate options**, including do-nothing; sketch boundaries and contracts for each (`modularity-and-boundaries.md`, `api-design.md`, `team-and-architecture.md`).
@@ -83,7 +83,6 @@ When reviewing someone else's design, run steps 2–8 as questions, raise blocke
 | ADR template + ceremony vs speed | `templates/adr.md` |
 | Design review checklist | `checklists/design-review.md` |
 | Worked examples: design doc, ADR, trade-off table, API evolution, monolith vs services, doors, when not to doc, review comments | `examples/worked-examples.md` |
-| Book tags and chapters used / skipped | `sources.md` |
 
 ## Related skills
 

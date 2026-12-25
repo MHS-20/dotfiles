@@ -1,6 +1,6 @@
 # Team adoption review
 
-For a team setting up or auditing how it develops with agents. Based on the AI-Native Team Canvas (AINSE ch. 10) plus AINSE ch. 4, 8; BVC ch. 3, 9; GAISD ch. 8. Rules → `references/team-practices.md`. Answer from what the team already does; empty boxes are the agenda.
+For a team setting up or auditing how it develops with agents. Based on the AI-Native Team Canvas plus AINSE ch. 4, 8; BVC ch. 3, 9; GAISD ch. 8. Rules → `references/team-practices.md`. Answer from what the team already does; empty boxes are the agenda.
 
 ## North star and use cases
 

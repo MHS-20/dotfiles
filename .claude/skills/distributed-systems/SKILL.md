@@ -5,7 +5,7 @@ description: "Use for any design or diff with a network call, queue, cache, repl
 
 # Distributed Systems
 
-The standard in one sentence: **write down what can fail and what each operation guarantees (safety and liveness, the consistency model, the delivery semantics), assume every remote call can time out with an unknown outcome and every message can arrive twice or out of order, and make the design correct anyway, with numbers for latency, availability and capacity.** [TDS ch. 1–4; DDIA ch. 8–9, 12]
+The standard in one sentence: **write down what can fail and what each operation guarantees (safety and liveness, the consistency model, the delivery semantics), assume every remote call can time out with an unknown outcome and every message can arrive twice or out of order, and make the design correct anyway, with numbers for latency, availability and capacity.**
 
 Bar: a strict senior reviewer at a top company. Correctness under concurrency and partial failure, observability (correlation IDs, lag, error and no-traffic alerts), backward compatibility of messages and stored data, rollout/rollback and cost are first-class. No dogma: *always microservices*, *never 2PC*, *exactly-once is impossible* and *CAP says pick two* are all wrong without nuance; each rule here carries its "when not" or a stated disagreement.
 
@@ -20,21 +20,21 @@ Not for: *should we split at all*, trade-off method, API contract and versioning
 
 ## Core rules
 
-1. **Write the system model first.** Partially synchronous, crash-recovery, unreliable network (drop, delay, duplicate, reorder), untrusted clients. Algorithms correct under one model break under another. [TDS ch. 2; DDIA ch. 8] → `references/time-clocks-and-failures.md`
-2. **Every remote call can end in *unknown*.** On timeout you don't know if it ran. Decide per operation: move on (at-most-once) or retry (at-least-once, so it must be idempotent). Never hide the network behind a local-call abstraction. [TDS ch. 4; DDIA ch. 4, 8; BM ch. 4] → `time-clocks-and-failures.md`
-3. **Timeouts everywhere, from measured latency and a propagated deadline; retries only for retriable errors, with capped exponential backoff and jitter, at one layer.** A slow dependency is worse than a dead one. [BM ch. 12; MP ch. 3; ADP ch. 29; DDS ch. 16] → `service-communication.md` §4, `resilience-patterns.md`
-4. **Contain failure: a bulkhead per dependency, circuit breakers on sync calls, load shedding, and a written answer to *what happens if this is down?* for each dependency.** [BM ch. 12; MP ch. 3; DDS ch. 6–8] → `resilience-patterns.md`
-5. **Name the guarantee.** Say which consistency model (linearizable, causal, read-your-writes, eventual) and which isolation level each operation needs; *consistent* and *ACID* alone mean nothing. Check what your database really implements. [TDS ch. 9; DDIA ch. 7, 9] → `transactions-and-consistency.md`
-6. **Integrity over timeliness.** Stale reads heal by waiting; lost or duplicated money doesn't. Spend coordination on invariants whose violation can't be apologized for; use compensation and apology elsewhere. [DDIA ch. 12; BM ch. 12] → `transactions-and-consistency.md`
-7. **At-least-once + idempotent effects, end to end.** Generate the operation ID at the origin, carry it to the side effect, and record it atomically with the effect (unique constraint or same transaction). Never check-then-act. Don't promise exactly-once delivery. [TDS ch. 4; DDIA ch. 12; MP ch. 3; SMT ch. 10–11] → `messaging-and-events.md` §2–3
-8. **One system of record; no dual writes.** Publish with a transactional outbox or CDC; derive caches, indexes and read models from the log in order. [MP ch. 3; DDIA ch. 11–12] → `messaging-and-events.md` §5
-9. **Order per key, never globally.** Partition by entity ID; never order across machines by wall-clock time; carry causal references across services. [MP ch. 3; DDIA ch. 8–9, 11; SMT ch. 10] → `messaging-and-events.md` §4
-10. **Locks and leaders need TTLs and fencing tokens checked by the resource.** Assume two nodes can believe they lead; use etcd/ZooKeeper/Consul, never your own consensus. [DDIA ch. 8–9; TDS ch. 10; DDS ch. 10; BM ch. 12] → `time-clocks-and-failures.md` §6
-11. **Keep atomic state in one service.** Across services use sagas with explicit compensatable → pivot → retriable steps, persisted state, an outbox per step, idempotent compensations and isolation countermeasures. Avoid XA across services, brokers or vendors. [MP ch. 4; BM ch. 6; DDIA ch. 9; TDS ch. 6, 11] → `sagas-and-distributed-transactions.md`
-12. **Replication lag is minutes, not milliseconds.** Route reads by the guarantee they need (read-your-writes, monotonic, consistent prefix); fence old leaders on failover; no LWW on data you can't lose. [DDIA ch. 5; TDS ch. 8] → `replication.md`
-13. **Partition by the access pattern, check skew on real data, never `hash mod N` over changing nodes.** Plan for hot keys and rebalancing while serving traffic. [DDIA ch. 6; TDS ch. 7; BM ch. 13; DDS ch. 7] → `partitioning.md`
-14. **Each service owns its data and deploys independently.** No shared databases or shared domain libraries; evolve messages and contracts expand → migrate → contract with CI compatibility checks; strangle monoliths incrementally. [BM ch. 1–5; MP ch. 13; DDIA ch. 4] → `service-decomposition.md`, `service-communication.md` §5
-15. **Do the numbers.** Availability multiplies across sync hops (99.5%³ = 98.5%); fan-out amplifies tails (p99 → p95 at 5 leaves); capacity must survive cache loss; queues need processing/parallelism < interarrival. Estimate before you design, measure after you ship. [MP ch. 3, 7; DDS ch. 7–8, 11; DDIA ch. 1] → `system-design-method.md`
+1. **Write the system model first.** Partially synchronous, crash-recovery, unreliable network (drop, delay, duplicate, reorder), untrusted clients. Algorithms correct under one model break under another. → `references/time-clocks-and-failures.md`
+2. **Every remote call can end in *unknown*.** On timeout you don't know if it ran. Decide per operation: move on (at-most-once) or retry (at-least-once, so it must be idempotent). Never hide the network behind a local-call abstraction. → `time-clocks-and-failures.md`
+3. **Timeouts everywhere, from measured latency and a propagated deadline; retries only for retriable errors, with capped exponential backoff and jitter, at one layer.** A slow dependency is worse than a dead one. → `service-communication.md` §4, `resilience-patterns.md`
+4. **Contain failure: a bulkhead per dependency, circuit breakers on sync calls, load shedding, and a written answer to *what happens if this is down?* for each dependency.** → `resilience-patterns.md`
+5. **Name the guarantee.** Say which consistency model (linearizable, causal, read-your-writes, eventual) and which isolation level each operation needs; *consistent* and *ACID* alone mean nothing. Check what your database really implements. → `transactions-and-consistency.md`
+6. **Integrity over timeliness.** Stale reads heal by waiting; lost or duplicated money doesn't. Spend coordination on invariants whose violation can't be apologized for; use compensation and apology elsewhere. → `transactions-and-consistency.md`
+7. **At-least-once + idempotent effects, end to end.** Generate the operation ID at the origin, carry it to the side effect, and record it atomically with the effect (unique constraint or same transaction). Never check-then-act. Don't promise exactly-once delivery. → `messaging-and-events.md` §2–3
+8. **One system of record; no dual writes.** Publish with a transactional outbox or CDC; derive caches, indexes and read models from the log in order. → `messaging-and-events.md` §5
+9. **Order per key, never globally.** Partition by entity ID; never order across machines by wall-clock time; carry causal references across services. → `messaging-and-events.md` §4
+10. **Locks and leaders need TTLs and fencing tokens checked by the resource.** Assume two nodes can believe they lead; use etcd/ZooKeeper/Consul, never your own consensus. → `time-clocks-and-failures.md` §6
+11. **Keep atomic state in one service.** Across services use sagas with explicit compensatable → pivot → retriable steps, persisted state, an outbox per step, idempotent compensations and isolation countermeasures. Avoid XA across services, brokers or vendors. → `sagas-and-distributed-transactions.md`
+12. **Replication lag is minutes, not milliseconds.** Route reads by the guarantee they need (read-your-writes, monotonic, consistent prefix); fence old leaders on failover; no LWW on data you can't lose. → `replication.md`
+13. **Partition by the access pattern, check skew on real data, never `hash mod N` over changing nodes.** Plan for hot keys and rebalancing while serving traffic. → `partitioning.md`
+14. **Each service owns its data and deploys independently.** No shared databases or shared domain libraries; evolve messages and contracts expand → migrate → contract with CI compatibility checks; strangle monoliths incrementally. → `service-decomposition.md`, `service-communication.md` §5
+15. **Do the numbers.** Availability multiplies across sync hops (99.5%³ = 98.5%); fan-out amplifies tails (p99 → p95 at 5 leaves); capacity must survive cache loss; queues need processing/parallelism < interarrival. Estimate before you design, measure after you ship. → `system-design-method.md`
 
 ## Workflow
 
@@ -87,7 +87,6 @@ Reviewing someone else's design or diff: run steps 2–8 as questions; blockers 
 | Failure-mode analysis per dependency | `templates/failure-mode-analysis.md` |
 | Distributed design / diff review checklist | `checklists/distributed-design-review.md` |
 | Worked examples | `examples/worked-examples.md` |
-| Book tags, chapters read (digest vs PDF), skipped items with owners | `sources.md` |
 
 ## Related skills
 

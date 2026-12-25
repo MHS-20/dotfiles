@@ -1,6 +1,6 @@
 # Security review checklist (diff, PR or service)
 
-Use after reading the change and sketching its entry points. These are leading questions, not a pass/fail list: answering them all isn't proof of security [TM ch. 5, pp. 148–149]. Skip sections the change can't touch. Each item links to the reference with the depth.
+Use after reading the change and sketching its entry points. These are leading questions, not a pass/fail list: answering them all isn't proof of security. Skip sections the change can't touch. Each item links to the reference with the depth.
 
 ## 0. Scope
 - [ ] What new or changed entry points? (routes, handlers, listeners, parsers, uploads, webhooks, consumers, CLI flags, outbound fetches, IPC) → `threat-modeling.md` §2

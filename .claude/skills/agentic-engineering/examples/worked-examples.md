@@ -2,7 +2,7 @@
 
 Contents: 1. Same task, two engineers · 2. Vague vs. specified request · 3. Plan review catches a cursor choice · 4. Spec for a cache · 5. Tuned reviewer prompt · 6. Reviewing an agent's login route · 7. Ralph loop with caps · 8. Brownfield implicit contract · 9. Delegate or write it yourself · 10. Spike, then spec
 
-## 1. Same task, two engineers [AINSE ch. 1]
+## 1. Same task, two engineers
 
 Task: rate-limit payment initiation to 10 per minute per user.
 
@@ -10,16 +10,16 @@ Task: rate-limit payment initiation to 10 per minute per user.
 - **B** writes 10 minutes of notes first: key on `user_id` from the existing auth middleware (corporate NAT users); exempt idempotent retries with the same idempotency key; emit the metric format from the conventions doc; use the approved cache wrapper. B reviews against the notes, finds a gap (key present but previous request failed), updates the spec, reruns, merges.
 - Cost: 10 extra minutes vs. "an incident, a rollback, and a day of remediation".
 
-## 2. Vague vs. specified request [BVC ch. 2]
+## 2. Vague vs. specified request
 
 - Vague: *Why isn't my mapUsersById function working?* → generic tips.
 - Specified: language, purpose, sample input `[ {id: 1, name: "Alice"} ]`, the exact `TypeError: Cannot read property 'id' of undefined`, the code, and the expected output → the agent finds `i <= users.length`.
 
-## 3. Plan review catches a cursor choice [AINSE ch. 5]
+## 3. Plan review catches a cursor choice
 
 Request: cursor pagination for `GET /api/orders`. Plan mode returns five file changes and asks: cursor on order ID (opaque, stable) or `createdAt` (sortable, possibly duplicated)? The reviewer answers the question and adds the missing API-docs update — "at the cost of a sentence or two, rather than after it writes 200 lines of code."
 
-## 4. Spec for a cache [AINSE ch. 5]
+## 4. Spec for a cache
 
 Bad: *Add a caching layer to improve performance.*
 
@@ -40,7 +40,7 @@ Cache /api/products by category to cut DB load at peak.
 ```
 Each line removes a decision the agent would otherwise take from its training data.
 
-## 5. Tuned reviewer prompt [AINSE ch. 8]
+## 5. Tuned reviewer prompt
 
 ```
 # Role
@@ -60,11 +60,11 @@ file:line, severity (blocker/warning/nit), one-sentence fix; end with APPROVE or
 ```
 Run it in a fresh session (ideally another model) and filter its findings before acting on them.
 
-## 6. Reviewing an agent's login route [BVC ch. 8]
+## 6. Reviewing an agent's login route
 
 The agent's first version looks up the user, returns "No such user" or "Incorrect password", and compares `user.password === password`. Review finds: plain-text storage, user enumeration through specific errors, no rate limiting, no failed-login logging. The fix: bcrypt compare against `passwordHash`, a generic "Invalid credentials" for both cases, throttling, and logged failures — plus tests (403 for unauthorized, limiter triggers after N attempts). Mechanics → security-audit.
 
-## 7. Ralph loop with caps [AINSE ch. 9]
+## 7. Ralph loop with caps
 
 ```bash
 for i in $(seq 1 30); do                        # hard cap
@@ -75,15 +75,15 @@ done
 ```
 PROMPT.md: read spec and PLAN.md; pick the most important unfinished task; "Search the code first to confirm it is not already done"; implement it fully, "No placeholders"; run its tests and add missing ones; mark it done with notes; commit; one task per run; print ALL_DONE when the plan is complete. Use only for well-specified work with strong automated checks, and watch for stubs and wandering.
 
-## 8. Brownfield implicit contract [AINSE ch. 6]
+## 8. Brownfield implicit contract
 
 The agent describes a currency formatter as *returns a string with two decimals*; the spec says the same. In plan review you ask "What callers of this function exist in the codebase, and what behavior do they appear to depend on?" A reporting module parses the string back into a float, so a locale-aware format would break it. Add it to "Observed Behaviors" / "Assumed Contracts" and a characterization test before any change.
 
-## 9. Delegate or write it yourself [AIAP ch. 8; GAISD ch. 1]
+## 9. Delegate or write it yourself
 
 - *Add a default timezone to a datetime*: tiny, corner-case-heavy; explaining may cost more than writing it → write it, ask the agent to review.
 - A small full-stack app: an agent lost over an hour three times on dependency rabbit holes until told to drop the library; during one debug loop it deleted the app's core OpenAI integration to make a crash go away → constrain early; re-verify required features after debug loops.
 
-## 10. Spike, then spec [AINSE ch. 6]
+## 10. Spike, then spec
 
 Question: JSONB column or a separate preferences table? Two-hour spike on `spike/prefs-storage`, question in the first commit. The agent builds both against a schema copy: the table needs three joins and a migration per new preference type; JSONB needs neither. Decision goes into plan.md; the branch is deleted; production work starts clean from a spec.

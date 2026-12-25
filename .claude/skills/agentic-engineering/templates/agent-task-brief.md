@@ -18,7 +18,7 @@ Use for any task worth more than ~30 minutes of agent work, a public-interface c
 - <Libraries/layers to use; things that must not change (API shape, schema); performance; security; compatibility.>
 
 ## Definitions (when terms are ambiguous)
-- <Word, sentence, active user, ...>
+- <Word, sentence, active user,...>
 
 ## Acceptance criteria (each independently testable)
 - [ ] <behavior> — verified by <test>

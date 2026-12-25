@@ -1,6 +1,6 @@
 # Runbook entry: <AlertName>
 
-One entry per alert, linked from the alert itself. Based on SRE ch. 1, 12, 28; SRW ch. 8; ASDI ch. 2; KBP ch. 7; FDSD ch. 11. Rules → `references/alerting-and-on-call.md` §7. If every step below is a fixed command, automate it instead: "Failure to implement automated failure recovery when possible is runbook abuse" (ASDI ch. 2).
+One entry per alert, linked from the alert itself. Based on SRE ch. 1, 12, 28; SRW ch. 8; ASDI ch. 2; KBP ch. 7; FDSD ch. 11. Rules → `references/alerting-and-on-call.md` §7. If every step below is a fixed command, automate it instead: "Failure to implement automated failure recovery when possible is runbook abuse".
 
 | Field | Value |
 |---|---|
@@ -20,7 +20,7 @@ Who is affected and how (all users, a region, writes only). What users see.
 ## Triage (first 5 minutes)
 
 1. Open the dashboard: `<link>` (SLIs by region, version, endpoint).
-2. Check recent changes: deploys, config pushes, flag flips — `<change log link>`. *What touched it last?* (SRE ch. 12)
+2. Check recent changes: deploys, config pushes, flag flips — `<change log link>`. *What touched it last?*
 3. Black-box vs white-box: is the prober failing too? Is it one region/zone/backend?
 4. Is another team paged for the same cause? `<link>`
 

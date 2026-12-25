@@ -45,7 +45,7 @@ A cascade is invisible in the code that runs the `DELETE` and can remove thousan
 
 **Soft delete** (`deleted_at timestamptz`) has four consequences to handle:
 
-1. Uniqueness applies to live rows only: `CREATE UNIQUE INDEX ... ON customers (email) WHERE deleted_at IS NULL`. Otherwise a deleted account blocks its email.
+1. Uniqueness applies to live rows only: `CREATE UNIQUE INDEX... ON customers (email) WHERE deleted_at IS NULL`. Otherwise a deleted account blocks its email.
 2. Every query must filter. Put the filter in one place: a view, the data access layer, or row-level security.
 3. Foreign keys still accept a deleted parent. Block new references in code.
 4. It does not erase personal data when the law requires erasure.
@@ -83,7 +83,7 @@ Ways to keep a copy correct, safest first: compute it with an index; a materiali
 - **Column order:** equality columns first, then sort, then range.
 - **Remove redundant indexes:** `(a)` is usually covered by `(a, b)`.
 - **Partial index** for a small, frequently queried part: `WHERE status = 'PENDING'`. A full index on a column with two values rarely helps.
-- **Expressions disable a plain index:** `lower(email) = ...` needs an index on `lower(email)`; `YEAR(created_at) = 2024` becomes a range.
+- **Expressions disable a plain index:** `lower(email) =...` needs an index on `lower(email)`; `YEAR(created_at) = 2024` becomes a range.
 - **`LIKE '%x'`** cannot use a B-tree index.
 - **Check with the plan,** on realistic volumes. On a tiny table a sequential scan is correct.
 
@@ -93,8 +93,8 @@ Ways to keep a copy correct, safest first: compute it with an index; a materiali
 |---|---|
 | A counter or balance | atomic update: `SET n = n + 1`, with a `CHECK` for the limit |
 | "At most one", "no overlap" | unique or exclusion constraint; handle the violation |
-| An edit that spans user think-time | `version` column: `UPDATE ... WHERE id = ? AND version = ?`; 0 rows means conflict |
-| A short, contended operation | `SELECT ... FOR UPDATE`, rows locked in a fixed order |
+| An edit that spans user think-time | `version` column: `UPDATE... WHERE id = ? AND version = ?`; 0 rows means conflict |
+| A short, contended operation | `SELECT... FOR UPDATE`, rows locked in a fixed order |
 | A job queue in a table | `FOR UPDATE SKIP LOCKED` |
 
 - Writes that belong together share one transaction, opened by the service and not by each DAO.
@@ -122,7 +122,7 @@ Ways to keep a copy correct, safest first: compute it with an index; a materiali
 | `CREATE INDEX` | blocks writes during the build | `CREATE INDEX CONCURRENTLY`, outside a transaction. A failed build leaves an `INVALID` index to drop |
 | `ADD FOREIGN KEY` / `ADD CHECK` | scans the table under a lock | add as `NOT VALID`, then `VALIDATE CONSTRAINT` in a separate transaction |
 | `SET NOT NULL` | scans the table under an exclusive lock | validate a `CHECK (col IS NOT NULL)` first, then `SET NOT NULL`, then drop the check |
-| `ADD UNIQUE` | builds its index under a lock | build a unique index concurrently, then `ADD CONSTRAINT ... USING INDEX` |
+| `ADD UNIQUE` | builds its index under a lock | build a unique index concurrently, then `ADD CONSTRAINT... USING INDEX` |
 | `ADD COLUMN` with a constant default | fast | a volatile default such as `gen_random_uuid()` rewrites the table |
 | `ALTER COLUMN TYPE` | usually rewrites the table | expand and contract |
 

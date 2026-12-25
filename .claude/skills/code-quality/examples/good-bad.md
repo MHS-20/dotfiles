@@ -2,7 +2,7 @@
 
 Short pairs for the rules that are easiest to get wrong. Python-ish pseudocode; the ideas apply to any language.
 
-## Flag argument → two functions [CC2 ch. 8]
+## Flag argument → two functions
 
 ```python
 # bad: what does True mean at the call site?
@@ -13,7 +13,7 @@ render_summary(data)
 render_full_report(data)
 ```
 
-## Define the error out of existence [PoSD ch. 10]
+## Define the error out of existence
 
 ```python
 # bad: every caller must guard against KeyError
@@ -25,7 +25,7 @@ def remove_session(sid):
     sessions.pop(sid, None)
 ```
 
-## Aggregate handlers instead of one per call [PoSD ch. 10]
+## Aggregate handlers instead of one per call
 
 ```python
 # bad: try/except around every parameter read in every handler
@@ -33,7 +33,7 @@ def remove_session(sid):
 #       the dispatcher catches BadRequest once and returns a 400 with msg.
 ```
 
-## Magic value → explicit absence [GCBC ch. 6]
+## Magic value → explicit absence
 
 ```python
 # bad
@@ -42,7 +42,7 @@ def find_index(items, x) -> int:   # returns -1 if missing
 def find_index(items, x) -> int | None:
 ```
 
-## Shallow pass-through → deeper module [PoSD ch. 7]
+## Shallow pass-through → deeper module
 
 ```python
 # bad: TextDocument.insert(pos, s) just calls self.buffer.insert(pos, s)
@@ -50,16 +50,16 @@ def find_index(items, x) -> int | None:
 #       adds real behavior (undo, change events) that justifies the layer.
 ```
 
-## Primitive obsession → small type [GCBC ch. 7]
+## Primitive obsession → small type
 
 ```python
 # bad
-def charge(user_id: str, amount: float, currency: str): ...
+def charge(user_id: str, amount: float, currency: str):...
 # good
-def charge(user: UserId, amount: Money): ...   # Money validates and carries its currency
+def charge(user: UserId, amount: Money):...   # Money validates and carries its currency
 ```
 
-## Check-then-act race [CC2 ch. 22]
+## Check-then-act race
 
 ```python
 # bad: two requests can both see "not taken"
@@ -73,7 +73,7 @@ except UniqueViolation:
     raise UsernameTaken(name)
 ```
 
-## Comment that restates vs comment that informs [PoSD ch. 13]
+## Comment that restates vs comment that informs
 
 ```python
 # bad
@@ -85,7 +85,7 @@ retries += 1  # increment retries
 BACKOFF_AFTER_SECOND_FAILURE_S = 60
 ```
 
-## Tell, don't ask [PP Tip 45; CC2 ch. 12]
+## Tell, don't ask
 
 ```python
 # bad

@@ -9,7 +9,7 @@ Based on SRW ch. 2 and App. A (the example SLO document), SRE ch. 4. Rules → `
 | Approvers (product, dev, SRE/ops) | |
 | Approved on | |
 | Next review | monthly while new, then quarterly |
-| Status of numbers | experimental / observational / committed. "Even if the SLOs are totally ad hoc, this fact should be documented" (SRW ch. 2) |
+| Status of numbers | experimental / observational / committed. "Even if the SLOs are totally ad hoc, this fact should be documented" |
 
 ## 1. Service overview
 

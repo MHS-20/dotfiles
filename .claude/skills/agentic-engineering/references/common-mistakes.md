@@ -4,7 +4,7 @@ Review catalogue: mistake → what breaks → fix → where the rule lives. Use 
 
 | # | Mistake | What breaks | Fix | Reference |
 |---|---|---|---|---|
-| 1 | Prompting before writing intent, constraints and done | Rate limiter keyed on IP; NAT users blocked, fraudster bypasses (AINSE ch. 1) | 10 minutes of notes first; pass/fail target | working-with-agents §3 |
+| 1 | Prompting before writing intent, constraints and done | Rate limiter keyed on IP; NAT users blocked, fraudster bypasses | 10 minutes of notes first; pass/fail target | working-with-agents §3 |
 | 2 | Vibe-coding production code | Code nobody can explain; missing tests; wrong security assumptions | Name the mode; check the three vibe conditions | failure-modes §1 |
 | 3 | Delegating novel, subtle or tiny-but-tricky work | Long correction loops; wrong core logic | Write the core yourself; agent for boilerplate and review | working-with-agents §1 |
 | 4 | Spec-less ticket handed to the agent ("Fix the login bug") | Agent fixes an imagined bug | Interview → spec → fresh session | spec-driven-development §1, §4 |

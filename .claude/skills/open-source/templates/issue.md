@@ -1,12 +1,12 @@
 # Issue templates
 
-Use the project's own template if it has one. Map these fields onto it. Sources: [HtOS Reproducing bugs; HtOS Debugging issues; HtOS Giving feedback on feature requests; OYTC ch. 4].
+Use the project's own template if it has one. Map these fields onto it. Sources:.
 
 ## Bug report
 
 ```markdown
 **Title:** <Component>: <what goes wrong> when <condition>
-  e.g. "url_for: raises 'No route matches' without naming the missing :id key"
+  e.g. "url_for: raises 'No route matches' without naming the missing:id key"
 
 Thanks for <project>. <One specific line on what it does for you.>
 

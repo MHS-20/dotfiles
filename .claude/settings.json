@@ -40,7 +40,7 @@
     },
     "claude-opus-5-5": {
       "effortLevel": "low",
-      "autoCompactWindow": 500000
+      "autoCompactWindow": 700000
     },
     "claude-sonnet-5-5": {
       "effortLevel": "low"

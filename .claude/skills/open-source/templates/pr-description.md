@@ -1,6 +1,6 @@
 # PR description (contributing to someone else's project)
 
-Use the project's PR template if it has one, and fill every section (or write "N/A: <reason>"). This is the content to put in it. General PR description guidance → code-review `templates/pr-description.md`. Sources: [HtOS What makes a good pull request?; HtOS Prioritizing contribution opportunities; HtOS Automated PR checks].
+Use the project's PR template if it has one, and fill every section (or write "N/A: <reason>"). This is the content to put in it. General PR description guidance → code-review `templates/pr-description.md`. Sources:.
 
 ```markdown
 **Title:** <Imperative verb> <specific subject> (≈50 chars)
@@ -18,7 +18,7 @@ Restate the issue in your own words; paste the error/warning output.>
 ### Approach and alternatives
 <What you changed and why this way.
 Alternatives considered and why not, e.g. "Catching the error at the call site
-would only cover :id; this handles any missing key.">
+would only cover:id; this handles any missing key.">
 <Compatibility: no behavior change for existing users / behavior change: <what>.>
 
 ### Evidence
@@ -54,4 +54,4 @@ This defines `exit_on_failure?` returning true, so failures exit non-zero
 and the warning disappears. See Thor #621, #625.
 ```
 
-The diff is 3 lines; the description gives the context the maintainer lacks. That's why it was "a very easy PR to review". [HtOS Prioritizing contribution opportunities]
+The diff is 3 lines; the description gives the context the maintainer lacks. That's why it was "a very easy PR to review".
