@@ -14,7 +14,7 @@ Contents: 1 Own it · 2 What to learn · 3 Specialist vs generalist (disagreemen
 
 - **Early on, code daily and master one language and its main framework deeply,** including what's under the hood (memory, compilation, concurrency).
 - **Learn your daily tools fluently:** debugger, editor, shell, version control ("Always"), a text-manipulation language.
-- **Find knowledge gaps where you spend the most time** and in repetitive tasks (lambdas cost the author hours that a few hours of learning fixed). Keep a list of things you don't understand.
+- **Find knowledge gaps where you spend the most time** and in repetitive tasks (lambdas cost one engineer hours that a few hours of learning fixed). Keep a list of things you don't understand.
 - **Learn what your team needs first** (if the framework feels alien, learn it). Then add occasional far-field topics.
 - **Track freshness (your job needs it) vs relevance (the market needs it).** Pick from repeated job-posting demand, not hype.
 - **Learn the business and the product**, and the basics of neighboring roles: "half a generalist".
@@ -39,7 +39,7 @@ Contents: 1 Own it · 2 What to learn · 3 Specialist vs generalist (disagreemen
 
 ## 4. How to learn
 
-- **Keep a fixed, sustainable learning slot.** Cadences vary: PP Tip 9 says a technical book a month and a language a year; CC ch. 33 says a book every two months (~35 pages a week); ESE ch. 9 says about two hours a week; SDLM ch. 44 says ~30 minutes of daily research. **Apply:** pick one you can keep for six months.
+- **Keep a fixed, sustainable learning slot.** Cadences vary: a technical book a month and a language a year; a book every two months (~35 pages a week); about two hours a week; ~30 minutes of daily research. **Apply:** pick one you can keep for six months.
 - **Learn by doing:** build or rewrite something with the new tech. About 70% project, 30% reading, to avoid the endless tutorial loop.
 - **Use a structured plan for big topics:** big picture, scope, success criteria (not "learn C#" but "build a small app using all major features"), resources, modules, then learn–do–learn–teach.
 - **Teach to learn:** present to the team, write it up, volunteer for the onboarding talk. You only need to be one step ahead.
@@ -71,6 +71,8 @@ Contents: 1 Own it · 2 What to learn · 3 Specialist vs generalist (disagreemen
 | Blog as a bridge to finding "Your People" |
 
 **Apply:** not required for promotion at most high-bar companies; internal impact counts more. Do them if they serve a goal (learn a stack, practise writing, build a network) and fit a capped weekly time budget (e.g. "thirty minutes a day" beats a burned-out Sunday). Finish what you start, since unfinished projects signal flakiness. Clear any work-related writing with your manager first. Internal write-ups of your project often give the same visibility at lower risk.
+
+**Studying outside work** (weekend internals reading, passion projects): it counts as deliberate practice, not rest. Budget, spacing and the day-on/day-off split → `sustainable-pace.md` §9.
 
 **Doing OSS:** how to pick a project, make a first contribution, write issues and PRs maintainers accept, handle silence and rejection, check employer policy and CLAs, and build a contribution habit → **open-source** skill (`~/.claude/skills/open-source/`; start with `references/first-contribution.md` and `references/building-reputation.md`).
 

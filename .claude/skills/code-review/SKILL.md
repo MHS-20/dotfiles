@@ -13,8 +13,8 @@ Review complements CI; it doesn't replace it. Machines check what machines can; 
 
 | Mode | When | Read |
 |---|---|---|
-| **Review** | Asked to review code, a diff or a PR, or after finishing an implementation | `references/what-to-look-for.md`, `references/writing-comments.md`, `checklists/reviewer.md` |
-| **Author** | Preparing or opening a PR, writing a PR title/description, splitting a large change | `references/pr-authoring.md`, `checklists/author-before-requesting.md`, `templates/pr-description.md` |
+| **Review** | Asked to review code, a diff or a PR, or after finishing an implementation | `references/what-to-look-for.md`, `references/writing-comments.md`, `checklists/reviewer.md`, `checklists/definition-of-done.md` |
+| **Author** | Preparing or opening a PR, writing a PR title/description, splitting a large change | `references/pr-authoring.md`, `checklists/author-before-requesting.md`, `checklists/definition-of-done.md`, `templates/pr-description.md` |
 | **Respond** | Review comments came back on the user's PR | `references/receiving-feedback.md` |
 | **Process** | The team's review process: setting one up, delays, approvals, emergencies, metrics, style guides, pairing/mobbing, AI reviewers | `references/team-process.md`, `templates/team-working-agreement.md`, `references/ai-reviews.md` |
 
@@ -60,10 +60,11 @@ Review complements CI; it doesn't replace it. Machines check what machines can; 
 1. **Scope.** What changed, why, and what type of change it is (feature, behavior change, bug fix, refactor, generated change, built in a pair or mob). The type changes the focus; see `references/what-to-look-for.md`.
 2. **Size check.** If the change is too large to review well, say so first and suggest how to split it.
 3. **Read for intent, then line by line**, following the priority order in `references/what-to-look-for.md` (includes security, SOLID via `references/solid.md`, smells, and concurrency).
-4. **Sort findings** into obvious (tooling should catch these), expected and tough. Tough ones lead the report.
-5. **Draft findings**, then run the 5P check on each one and drop or postpone the weak ones.
-6. **Phrase each comment** with a signal and Request → Rationale → Result (`references/writing-comments.md`; examples in `examples/comments.md`).
-7. **Write the report** in the format below.
+4. **Check the definition of done** (`checklists/definition-of-done.md`): tests, metrics, alarms, timeouts, backward compatibility, rollback, rollout gate. Each item is in the diff or the PR, or marked N/A with a reason. Gaps are findings.
+5. **Sort findings** into obvious (tooling should catch these), expected and tough. Tough ones lead the report.
+6. **Draft findings**, then run the 5P check on each one and drop or postpone the weak ones.
+7. **Phrase each comment** with a signal and Request → Rationale → Result (`references/writing-comments.md`; examples in `examples/comments.md`).
+8. **Write the report** in the format below.
 
 ## Report format
 
@@ -82,6 +83,9 @@ Ordered by severity. Each one: `<signal>: file:line — request. rationale. expe
 - needs change: …
 - align: …   (link the rule)
 - levelup: …   (non-blocking)
+
+## Definition of done
+Only the items that are missing or not true, each marked `needs change:` or `needs rework:`. Write "All items met or N/A" when nothing is missing.
 
 ## SOLID and smells
 Only principles or smells with an actual finding: name, location, concrete cost, suggested refactoring.

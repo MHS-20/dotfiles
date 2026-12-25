@@ -19,7 +19,7 @@ Contents: 1 Running your 1:1s · 2 Making your manager an ally · 3 Asking for f
 - **Don't be a "yes-person".** A constructive partnership means bringing data and context to decisions.
 - **Know when to escalate and when to handle it yourself,** and don't route around your manager.
 - **Your manager owns your job, but you own your career.** "His first priority is to your company, not to you." Use the opportunities they create, and look outside as well.
-- **Educate a manager who is behind the times** rather than working around them. CC ch. 28 also lists "plant ideas" and "encapsulate details". **Apply:** prefer open education and options; planting ideas edges into manipulation.
+- **Educate a manager who is behind the times** rather than working around them. Another view also lists "plant ideas" and "encapsulate details". **Apply:** prefer open education and options; planting ideas edges into manipulation.
 - **Frame proposals in your boss's terms** (stability, shipping on time, their metrics) and rehearse first: "Actually, boss, this tool should help us increase our number of successful builds per day by about 25%…"
 
 ## 3. Asking for feedback
@@ -56,7 +56,7 @@ Contents: 1 Running your 1:1s · 2 Making your manager an ally · 3 Asking for f
 - **Open criticism with a question:** "have you thought about how to test this change?" It surfaces context ("urgent fix, tests coming"), lets them fix it themselves, or shows you an unwritten norm.
 - **Make it about your understanding, not their mistake:** not "Man, you totally got the control flow wrong…" but "Hey, I'm confused by the control flow in this section here. I wonder if the xyzzy code pattern might make this clearer and easier to maintain?" / "Let's look at this block" rather than "you're wrong."
 - **Give critical feedback in person or on video.** Describe the situation and its impact, avoid "you should", say you're on their side, state that you're a peer and they're free to ignore it, and end positively.
-- **Disagreement on feedback style:** SWEG ch. 2 suggests saying what you would have done differently; SSSE ch. 8 says "You're giving feedback, not advice… unsolicited advice is terrible." **Apply:** to peers, give the observation and impact; offer your approach only if they ask or seem stuck.
+- **Disagreement on feedback style:** One view suggests saying what you would have done differently; another says "You're giving feedback, not advice… unsolicited advice is terrible." **Apply:** to peers, give the observation and impact; offer your approach only if they ask or seem stuck.
 - **Don't make it your job to correct everyone.** Point out the mistake respectfully and let them solve it.
 - **As a new joiner, propose new practices before applying them.** Joe sent unsolicited code reviews in his first weeks and was called harsh. He should have floated the idea with the team first.
 - **Avoid "feigned surprise", "well-actually"s and back-seat driving** when answering questions.
@@ -79,7 +79,7 @@ Contents: 1 Running your 1:1s · 2 Making your manager an ally · 3 Asking for f
 
 ## 7. Hardball (disagreement)
 
-RaS ch. 5 describes two "hardball" moves for a manager who blocks critical work: **stop doing invisible maintenance work** to expose its cost, or **give an ultimatum** (transfer or quit). It warns that both "can seriously jeopardize your relationship with your manager and fellow colleagues", that they need "quite a bit of clout and… a long history of good performance", and that "you must be willing to follow through." Its default is metrics: "Facts are easy to prepare, easy to memorize, and usually difficult to refute."
+One view describes two "hardball" moves for a manager who blocks critical work: **stop doing invisible maintenance work** to expose its cost, or **give an ultimatum** (transfer or quit). It warns that both "can seriously jeopardize your relationship with your manager and fellow colleagues", that they need "quite a bit of clout and… a long history of good performance", and that "you must be willing to follow through." Its default is metrics: "Facts are easy to prepare, easy to memorize, and usually difficult to refute."
 
 **Apply:** as a junior or mid engineer, don't play hardball. Make the invisible work visible in planning (hours per week, incidents prevented), bring data and options, and escalate through the ladder in §8. Never silently drop maintenance that has production or security impact. Only mention a transfer if you'd genuinely make it anyway.
 

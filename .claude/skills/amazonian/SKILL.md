@@ -1,6 +1,6 @@
 ---
 name: amazonian
-description: "Use for any work question from the user (SDE I at Amazon/AWS). Daily work: how to act, communicate or decide, which Leadership Principle applies, Slack vs email vs ticket, asking or escalating, status updates, meetings (doc reads, standups, 1:1s, design reviews), disagree-and-commit, ownership, Amazon-style writing; drafts the message. Growth: getting promoted to SDE II, logging achievements, recording pasted team goals or tasks, weekly logs, checkpoints, self-reviews, promo drafts."
+description: "Use for any work question from the user (SDE I at Amazon/AWS). Daily work: how to act, communicate or decide, which Leadership Principle applies, Slack vs email vs ticket, asking or escalating, status updates, meetings (doc reads, standups, 1:1s, design reviews), disagree-and-commit, ownership, Amazon-style writing; drafts the message. Growth: getting promoted to SDE II, logging achievements, recording pasted team goals or tasks, logging reviewer comments on my CRs, weekly logs, checkpoints, self-reviews, promo drafts."
 ---
 
 # Amazonian
@@ -29,7 +29,8 @@ Not for: generic career topics (raises, switching jobs, burnout, estimates, debu
 9. **Every meeting you call has a goal, a doc, a note-taker, and ends with written owners and dates.** Every doc review you attend: read in silence, comment on the idea not the person, and remember "Silence in the discussion stage is the equivalent of agreement". → `references/meetings.md`
 10. **Be realistic about scope, out loud.** "Unrealistic beliefs on scope—often hidden and undiscussed—kill high standards." Say how hard a task really is before starting, not after slipping; a real design doc takes about a week.
 11. **Own mistakes out loud and fast**: mitigate, tell, then root cause with 5 Whys (including "why did I allow this?") and a mechanism so it stays fixed. "Good intentions don't work. Mechanisms do." Never defend a bad outcome with "we followed the process": "The process is not the thing." → `references/ownership-and-independence.md`
-12. **Close loops and leave it better.** When you finish, get unblocked, or a thread resolves, say so where you asked. Fix the stale wiki page, add the missing runbook step, do the invisible work: "Am I willing to do the hard work when no one else is watching?" *LP: Ownership, Insist on the Highest Standards.*
+12. **The user writes narrative docs; Claude critiques them.** This covers 2- and 6-pagers, design narratives, 1-pagers, PR/FAQs, COE narratives, self-reviews and promo docs. Ask the user for their own draft first. The writing is the thinking, and it's the skill being judged. Then give feedback, without rewriting. Short messages, emails, status notes, recaps and tickets are not covered: Claude drafts those as usual. → `references/writing.md` (Author first, then critique)
+13. **Close loops and leave it better.** When you finish, get unblocked, or a thread resolves, say so where you asked. Fix the stale wiki page, add the missing runbook step, do the invisible work: "Am I willing to do the hard work when no one else is watching?" *LP: Ownership, Insist on the Highest Standards.*
 
 ## Core rules: growth
 
@@ -69,6 +70,7 @@ Default `~/amazon-work/` (ask once if the user wants another path; record it in 
   log/2027-W02.md        # one weekly entry per week
   checkpoints/2027-Q1.md # quarterly checkpoint
   feedback.md            # praise and feedback received, verbatim, date, who
+  review-log.md          # reviewer comments on my CRs: category, catchable?, rule added
   drafts/                # self-review, promo material, long messages
 ```
 
@@ -76,11 +78,20 @@ Default `~/amazon-work/` (ask once if the user wants another path; record it in 
 - Log only facts the user gave; never invent numbers. Missing impact → `impact: TODO (ask: how many / how much faster / who benefited?)`.
 - The user decides what leaves the device.
 
+### Review-comment log
+Any real finding a human reviewer leaves on the user's CR goes in `review-log.md` (template `templates/growth/review-log.md`). The user can paste comments or give a summary.
+- **One row per finding**, in the user's words, not the reviewer's verbatim text. Name the reviewer only by alias or role, and keep code out of the row.
+- **Fill in "Could I have caught it? How"**: the concrete check that would have caught it (a test, a checklist item, walking through an input). "Be more careful" doesn't count.
+- **A category seen 3 times becomes a rule.** Propose one concrete line for "My checklist", for example "Every new remote call: timeout, retry limit, metric". The user approves it before it's added. If the rule is general rather than team-specific, offer to add it to `code-review/checklists/definition-of-done.md` too.
+- **Pushback is not a finding.** If the user disagreed and the reviewer agreed, don't log it. If the comment was valid but the user was wrong about it, log it.
+- **Monthly**: fill in the tally (comments per CR, top categories). In the quarterly checkpoint, use the trend as Code & quality evidence: "comments per CR fell from X to Y; added rules for OPS and EDGE". Use only counts the log really has.
+
 ## Habits (offer, don't force)
 
 - After drafting a "done / shipped / resolved" message, or when the user mentions praise or a finished task → offer a one-entry log line for this week.
 - On Fridays, or when asked "what did I do this week" → offer the weekly log from `templates/growth/weekly-log.md`.
 - After a 1:1 or review conversation → offer to record agreements and feedback.
+- When the user pastes or mentions CR comments they received → offer to log them in `review-log.md`. Before the user sends a CR → offer "My checklist" from it.
 - At quarter end → offer the checkpoint.
 
 ## Workflow
@@ -88,7 +99,7 @@ Default `~/amazon-work/` (ask once if the user wants another path; record it in 
 1. **Identify the situation** (daily or growth) and open the matching reference.
 2. **Ask what you need to know** if missing: who is involved, urgency, what was tried, team norms. For growth, read the workspace first.
 3. **Give the next action**, naming the 1–2 LPs that really fit, plus the trade-off or when-not-to.
-4. **Draft the exact text** (message, agenda, log entry, self-review section) from `templates/`. Short; BLUF; concrete ask and date.
+4. **Draft the exact text** (message, agenda, log entry) from `templates/`. Short; BLUF; concrete ask and date. For a narrative doc, ask for the user's draft instead and critique it (daily rule 12).
 5. **Close the loop**: when to follow up, and whether to log it (Habits above).
 
 Internal tool names and processes (SIM, Quip, Chime, wikis, COE, Forte, promo process) vary by org and change: phrase advice so it works with whatever the team uses, and say "check your team's norms" rather than asserting a tool or policy.
@@ -106,7 +117,8 @@ Internal tool names and processes (SIM, Quip, Chime, wikis, COE, Forte, promo pr
 | logs work, or asks how or where to track | `references/growth/evidence-and-tracking.md` |
 | pastes team goals or tasks, or plans the quarter | `references/growth/goals-to-evidence.md` |
 | prepares a growth or promotion talk, asks for projects | `references/growth/working-with-manager.md` |
+| pastes or mentions reviewer comments on their CR, or asks what they keep missing | `templates/growth/review-log.md` (rules under Workspace) |
 | has a review, self-review, peer feedback or calibration coming | `references/growth/review-cycle.md` |
 | wants to start or check a promotion case | `references/growth/promo-case.md` |
 | needs a message | `templates/messages.md` |
-| needs a growth document | `templates/growth/` (weekly-log, goals, quarterly-checkpoint, self-review, promo-doc-draft, peer-feedback-request) |
+| needs a growth document | `templates/growth/` (weekly-log, goals, quarterly-checkpoint, review-log, self-review, promo-doc-draft, peer-feedback-request) |

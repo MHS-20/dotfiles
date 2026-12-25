@@ -23,6 +23,9 @@
 | LP | Best example this quarter |
 |---|---|
 
+## CR review trend (from review-log.md)
+- Comments per CR: <last quarter> → <this quarter>; top categories: …; rules added: …
+
 ## Feedback themes
 
 ## Next quarter: asks for my manager

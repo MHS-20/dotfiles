@@ -19,7 +19,7 @@ Contents: 1 Principles · 2 Structure · 3 Clarity · 4 Saying no and pushing ba
 - **Outline first.** Before an important meeting, jot down the ideas you need to get across.
 - **Proposals:** problem → context → connection → solution, with face-saving framing for the old way. Or the "why" questions: what's wrong with the status quo, what to keep, prior attempts, goals, alternatives considered.
 - **Expect managers to read a proposal in this order:** the problem → skim the tech → team and timeline → the tech in depth. Include the plan and estimate, or it gets rejected.
-- **Give good, better and best options with trade-offs, a recommendation, and explicit assumptions.** The author's single $250k quote missed an 80% option at $170k.
+- **Give good, better and best options with trade-offs, a recommendation, and explicit assumptions.** One engineer's single $250k quote missed an 80% option at $170k.
 - **Put the conclusion first** (inverted pyramid), and use headings phrased as reader questions.
 - **Show the reasoning as a story:** "We saw this error. It reminded me of an issue last year—we tried X… then Y… I propose we do Y again here because…"
 

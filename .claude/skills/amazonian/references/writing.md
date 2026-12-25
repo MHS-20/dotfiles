@@ -25,6 +25,20 @@ It also levels the field for a new hire: "It won't matter whether the presenter 
 - Write as the team: "authors' names never appear on the memos—the memo is from the whole team." → "we propose".
 - The vulnerable step: "Here's our best effort. Tell us where we fell short."
 
+## Author first, then critique (narrative docs)
+Applies to 2- and 6-pagers, design narratives, 1-pagers, PR/FAQs, COE narratives, self-reviews and promo docs. Not to messages, emails, status notes, recaps, tickets, or technical documentation of code.
+
+1. **Ask for the user's draft before writing anything.** A rough one is fine. If the user is stuck, help with questions, not prose: "Who is the customer? What's the decision you want from the readers? What's the strongest objection?" An outline the user writes counts as a draft.
+2. **Critique the draft in this order**, with the location of each point:
+   - **Weakest argument**: the claim a skeptical reader would attack first, and why.
+   - **Unsupported claims**: adjectives and weasel words that need a number, date or link.
+   - **Missing data**: what a reader needs in order to decide but can't find.
+   - **Unanswered objections**: alternatives, risks and costs the doc avoids. Add disagreements still open.
+   - **Structure**: is the bottom line or the ask in the first paragraph? Can the reader follow the argument without the author in the room?
+3. **Don't rewrite.** Point to the problem and say what kind of fix it needs. The user does the rewrite. Give an example sentence only for a single sentence and only when asked. Never rewrite a whole section.
+4. **Do a second pass on the revision.** Check that each point was addressed. Run the self-check below.
+5. **If the user asks Claude to write the draft anyway**, say once that drafting it themselves is how this skill gets built and judged. If they still want it, write it, labeled as a starting point for them to rewrite in their own words. Under time pressure, offer a skeleton of headings and questions instead of prose.
+
 ## Common formats
 - **Status note**: Done / Next / Risks (with asks). ≤ 10 lines; bad news first.
 - **1-pager**: problem, context, proposal, alternatives, risks, ask.

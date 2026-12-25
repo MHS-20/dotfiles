@@ -6,7 +6,7 @@ Contents: 1 Priorities · 2 Focus and flow · 3 Interruptions and requests · 4 
 
 - **Know your #1 priority** ("if you could only do one thing this week…") and protect time for it.
 - **Focus on the vital few.** A few activities produce most results. Pick an actionable leading metric for what matters in your role and spend less time on the rest.
-- **Caveat on metrics:** ACC ch. 2 suggests lines of code per day as a learner's practice metric. At work, lines of code are "especially problematic". Use outcomes.
+- **Caveat on metrics:** One view suggests lines of code per day as a learner's practice metric. At work, lines of code are "especially problematic". Use outcomes.
 - **Sort by urgent vs important.** Urgent and important: now. Important but not urgent: capture and schedule. Urgent but unimportant: pass it on or say no. Neither: say no "because there's a benefit, not just because you've been asked".
 - **Purge the to-do list periodically.** Restart with a short "really important, right now" list, and tell people whose requests dropped off.
 - **Notice tiny high-leverage actions:** a script that saves hours each month, or deciding not to build an unneeded feature.
@@ -46,6 +46,8 @@ Contents: 1 Priorities · 2 Focus and flow · 3 Interruptions and requests · 4 
 
 ## 5. Pacing and burnout
 
+Depth (workload caps, deep-work and rest budgets, stress cycle, burnout stages, yearly rhythm, weekend study, scripts) → `sustainable-pace.md`. This section keeps the short rules.
+
 - **Mix stretching, executing and the occasional coast.** Stretching too long leads to exhaustion. Coasting "for more than a few days is counterproductive for everyone". If you've been coasting a while, ask what needs to change.
 - **Know the signs of burnout:** exhaustion and dread, sleep or stomach problems, numbness or irritability, lost motivation, more mistakes, cynicism ("nothing we do here matters").
 - **If you're already burned out:** take time off (even a week helps), get professional support, talk honestly with your manager about workload, and consider a project or role change. "Prioritize your health over work deliverables."
@@ -55,9 +57,9 @@ Contents: 1 Priorities · 2 Focus and flow · 3 Interruptions and requests · 4 
 - **Heroics are a symptom.** Fix the cause (planning, monitoring, rotation) and push back on crunch: "We can't meet that date with high quality without crunch. How about we trim scope or adjust the timeline?"
 - **When overwhelmed:** go through the full list with your manager, ask what to drop, and say no until the list shrinks.
 - **Give yourself a break from always learning.** "Don't feel guilty."
-- **Sleep, exercise, and interests outside coding** (so your identity isn't all work).
+- **Sleep, exercise, and interests outside coding** (so your identity isn't all work). Doses and the 42% rest budget: `sustainable-pace.md` §4, §7.
 - **Adapt to the company's mode.** In wartime: "done is better than perfect", pace yourself, watch for burnout. In peacetime: quality, allies, avoid stagnation.
-- **Disagreement:** SDLM ch. 42, 47 treats most burnout as a "wall" to push through and endorses a few years of 60–70-hour weeks. **Apply:** don't. Push-through applies only to boredom after the novelty fades, never to the signs above. Sustained overtime contradicts SDLM's own focus cap (ch. 38) and ESE/CC evidence.
+- **Disagreement:** One view treats most burnout as a "wall" to push through and endorses a few years of 60–70-hour weeks. **Apply:** don't. Push-through applies only to boredom after the novelty fades, never to the signs above. Sustained overtime contradicts the focus caps and the evidence elsewhere in this file.
 - **A toxic place you can't fix is a reason to leave.** See `learning-and-growth.md` §8.
 
 ## 6. Boundaries

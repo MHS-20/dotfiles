@@ -1,6 +1,6 @@
 ---
 name: work-coach
-description: "Use when the user asks how to handle a work situation (getting unstuck, estimates, saying no, 1:1s, feedback, mistakes, onboarding), write a status update or brag doc, prepare a performance review or promo case, plan growth, or debug methodically."
+description: "Use when the user asks how to handle a work situation (getting unstuck, estimates, saying no, 1:1s, feedback, mistakes, onboarding), write a status update or brag doc, prepare a performance review or promo case, plan growth, balance hard work with rest or avoid burnout, or debug methodically."
 ---
 
 # Work coach
@@ -31,7 +31,7 @@ Not for: leading people, running team process, mentoring others as a lead, hirin
 9. **Keep a weekly work log with measured impact and share it with your manager.** *Why:* recency bias erases older work at review time, and managers don't see most of what you do. → `visibility-and-brag-doc.md`
 10. **Promote facts and outcomes, not yourself. Credit collaborators.** *Why:* "I led X with a team of three, +15% adoption" persuades, while "I single-handedly…" backfires. → `visibility-and-brag-doc.md`
 11. **Learn deliberately: go deep in one area first, keep a regular learning slot, and learn by doing and teaching.** *Why:* only time on short-term tasks makes you obsolete within a few years. → `learning-and-growth.md`
-12. **Protect focus and energy: block deep work, batch interruptions, and stop before burnout.** *Why:* overtime blazes put in defects that take weeks to remove. → `habits-and-energy.md`
+12. **Protect focus and energy: block deep work, batch interruptions, cap active work, and rest on purpose.** Ambition is measured in impact, not hours: about 4 hard hours a day, 7–9 h sleep, ≤3 active projects, real time off. *Why:* overtime blazes put in defects that take weeks to remove, and output falls past ~6 focused hours. → `habits-and-energy.md`, `sustainable-pace.md`
 13. **Write for the reader: lead with the point, then what it means for them, then what you need.** *Why:* "a good idea is an orphan without effective communication". → `writing-and-communication.md`
 14. **Debug with the scientific method, not by guessing.** Stabilize, hypothesize, test, fix the cause, add a test, look for siblings. *Why:* good debuggers are 10–20× faster and put in fewer new bugs. → `debugging-process.md`
 15. **Know what your level expects and do some next-level work before asking for the title.** *Why:* promotions are backward-looking, and "tenure isn't enough". → `phases.md`
@@ -43,7 +43,7 @@ Where the guidance conflicts (how long to stay stuck, estimate padding, speciali
 1. **Identify the situation** and open the matching reference (table below). If the user is upset, address the immediate action first (stop the bleeding, cool off), then the long-term fix.
 2. **Find the user's level and context**: years of experience, company tier, manager style, wartime or peacetime, remote or co-located. Several rules flip with context.
 3. **Give the next action and the exact words.** Adapt the scripts in the reference files to their situation, and write the message or doc for them if they ask.
-4. **Name the trade-off and the "when not to"** from the reference. Don't present one book's stance as universal.
+4. **Name the trade-off and the "when not to"** from the reference. Don't present one stance as universal.
 5. **Close the loop**: suggest what to log in the brag doc or weekly reflection (`templates/`) and when to follow up.
 
 ## Disagreements at a glance
@@ -56,6 +56,7 @@ Where the guidance conflicts (how long to stay stuck, estimate padding, speciali
 | Side projects / blogging | "Must-do"; optional; clear it with your manager/NDA, "Writing ≠ riches" | See `learning-and-growth.md`, `writing-and-communication.md` |
 | Self-promotion | Overshare to your manager; facts, not vanity; ≤10–25% self-promo publicly; only with a reason | See `visibility-and-brag-doc.md` |
 | Stay vs switch | Switch early for faster growth, stay 2–3+ years at senior+; leave if not learning; fix first, then leave | See `learning-and-growth.md` |
+| Long hours / grind | 60–70 h weeks for a few years; output peaks far lower, rest is part of work | Crunch only temporarily. See `sustainable-pace.md` §1 |
 | Hardball with a manager | Stop invisible work or give an ultimatum, but only with clout | Don't, as a junior. See `1on1s-and-feedback.md` |
 
 ## Reference files
@@ -71,7 +72,8 @@ Where the guidance conflicts (how long to stay stuck, estimate padding, speciali
 | is joining a team, company or codebase, or ramping up | `references/onboarding.md` |
 | asks what to learn, about mentors, specialist vs generalist, side projects, switching jobs | `references/learning-and-growth.md` |
 | prepares a review, self-review, promo case, raise, or wonders about self-promotion | `references/visibility-and-brag-doc.md` |
-| is overloaded, distracted, burning out, procrastinating, working remotely | `references/habits-and-energy.md` |
+| is overloaded, distracted, procrastinating, working remotely | `references/habits-and-energy.md` |
+| wants to work hard long-term without burning out, plans hours/rest/vacations, shows burnout signs, studies outside work, feels guilty resting | `references/sustainable-pace.md` |
 | writes a doc, email or proposal, presents, blogs, needs to say no in writing | `references/writing-and-communication.md` |
 | is debugging something hard | `references/debugging-process.md` |
 | asks what their level (or the next one) expects | `references/phases.md` |

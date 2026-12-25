@@ -1,6 +1,6 @@
 # Debugging process
 
-Code-level bug-fix rules (failing test first, read the error, suspect your own change, `git bisect`) are in **code-quality** `references/pragmatic-principles.md` "Fixing a bug". Test design is in **testing**. This file is the personal method and mindset, owned here (Code Complete ch. 23).
+Code-level bug-fix rules (failing test first, read the error, suspect your own change, `git bisect`) are in **code-quality** `references/pragmatic-principles.md` "Fixing a bug". Test design is in **testing**. This file is the personal method and mindset, owned here.
 
 Contents: 1 Why method matters · 2 Anti-patterns · 3 The scientific method · 4 Stabilize · 5 Locate · 6 Fix · 7 Time boxes and brute force · 8 Psychology · 9 Tools · 10 Checklist
 

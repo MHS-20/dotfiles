@@ -1,6 +1,6 @@
 # PR description templates
 
-Pick the one that matches the title's type prefix. Delete sections that don't apply.
+Pick the one that matches the title's type prefix. Delete sections that don't apply, except Operations & rollout: write N/A with a reason there (`checklists/definition-of-done.md`).
 
 ## feat
 
@@ -23,6 +23,13 @@ Pick the one that matches the title's type prefix. Delete sections that don't ap
 
 ## Docs & tests
 - <docs updated / tests added>
+
+## Operations & rollout
+- Metrics / alarms: <added or changed; runbook link; or why existing ones cover it>
+- Compatibility: <old and new versions run side by side safely: yes / how>
+- Rollback: <revert is safe, or what to do instead>
+- Gate: <feature flag / one-box / canary; how to turn it off>
+- Blast radius: <who is affected if wrong, how we would notice>
 ```
 
 ## fix
@@ -46,6 +53,13 @@ Before: <behavior>  After: <behavior>
 
 ## Regression risk
 <what else could be affected; regression test added: yes/no>
+
+## Operations & rollout
+- Metrics / alarms: <added or changed; runbook link; or why existing ones cover it>
+- Compatibility: <old and new versions run side by side safely: yes / how>
+- Rollback: <revert is safe, or what to do instead>
+- Gate: <feature flag / one-box / canary; how to turn it off>
+- Blast radius: <who is affected if wrong, how we would notice>
 ```
 
 ## refactor / chore
