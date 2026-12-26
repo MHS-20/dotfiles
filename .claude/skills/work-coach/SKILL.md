@@ -61,6 +61,8 @@ Where the guidance conflicts (how long to stay stuck, estimate padding, speciali
 
 ## Reference files
 
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
+
 | Open when the user… | File |
 |---|---|
 | is stuck, unsure whether or how to ask, waiting on someone, needs to escalate | `references/stuck-and-asking-for-help.md` |

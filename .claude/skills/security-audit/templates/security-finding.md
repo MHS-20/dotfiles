@@ -10,7 +10,7 @@
 
 | | |
 |---|---|
-| Severity | Critical / High / Medium / Low / Info, <CVSS vector or org metric if used> |
+| Severity | Critical (no login needed, or open sign-up and many customers' data) / High (needs a login, a staff account or internal access) / Medium / Low / Info, by the scale in SKILL.md step 5; <CVSS vector or org metric if used> |
 | Priority | Must / Ought / Should |
 | Status | confirmed (test/trigger attached) / unconfirmed (reachable, not reproduced) |
 | Exposure | anonymous internet / authenticated user / internal network / admin only |

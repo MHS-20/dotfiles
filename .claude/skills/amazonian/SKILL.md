@@ -1,6 +1,6 @@
 ---
 name: amazonian
-description: "Use for any work question from the user (SDE I at Amazon/AWS). Daily work: how to act, communicate or decide, which Leadership Principle applies, Slack vs email vs ticket, asking or escalating, status updates, meetings (doc reads, standups, 1:1s, design reviews), disagree-and-commit, ownership, Amazon-style writing; drafts the message. Growth: getting promoted to SDE II, logging achievements, recording pasted team goals or tasks, logging reviewer comments on my CRs, weekly logs, checkpoints, self-reviews, promo drafts."
+description: "Use for any work question from the user (SDE I at Amazon/AWS). Daily work: how to act or decide, Leadership Principles, Slack vs email vs ticket, asking, escalating, status updates, meetings (doc reads, standups, 1:1s), disagree-and-commit, ownership, Amazon-style writing; drafts the message. Growth: promotion to SDE II, logging achievements, goals and CR comments, weekly logs, checkpoints, self-reviews, promo drafts."
 ---
 
 # Amazonian
@@ -21,7 +21,7 @@ Not for: generic career topics (raises, switching jobs, burnout, estimates, debu
 1. **Start from the customer and the "why".** Before a task, know who it serves and what done means; write it in one line in the ticket. "If you can't identify the customer impact, should you be spending time on it?" *LP: Customer Obsession, Ownership.* → `references/ownership-and-independence.md`
 2. **Try first, then ask: 30–60 minutes of real effort (wiki, code search, ticket history, runbooks), less if someone is blocked on you or production is involved.** Ask with what you tried. *LP: Learn and Be Curious, Bias for Action.* → `references/communication.md`
 3. **No surprises; feature the bad news.** "The bad news does not get better with age." The moment a date is at risk, tell your manager with the cause and options. *LP: Earn Trust, Deliver Results.*
-4. **Own your dependencies.** List them on day one; get dated, written commitments; keep a fallback. "Team X was late" is not a status: you must be able to say "I did these things to manage my dependencies." → `references/ownership-and-independence.md`
+4. **Own your dependencies.** List them on day one; get dated, written commitments; keep a fallback. When the date is at risk, the message to your manager itself names both options and which one you recommend: what can ship on the date without the dependency (behind a flag, with a mock, with a cut), and the new date. "Team X was late" is not a status: you must be able to say "I did these things to manage my dependencies." → `references/ownership-and-independence.md`
 5. **Pick the channel by durability and urgency** (table below). Decisions and commitments end up written somewhere searchable. "The single biggest problem in communication is the illusion that it has taken place." → `references/communication.md`
 6. **Bottom line up front, with data, not adjectives.** "p99 went 180→420 ms after deploy X", not "latency got much worse". "In God we trust. All others must bring data." → `references/writing.md`
 7. **Two-way doors: decide at ~70% information, move, and tell; one-way doors: slow down, write it down, get the owner's sign-off.** "If you're good at course correcting, being wrong may be less costly than you think, whereas being slow is going to be expensive for sure." *LP: Bias for Action.* → `references/ownership-and-independence.md`
@@ -29,12 +29,12 @@ Not for: generic career topics (raises, switching jobs, burnout, estimates, debu
 9. **Every meeting you call has a goal, a doc, a note-taker, and ends with written owners and dates.** Every doc review you attend: read in silence, comment on the idea not the person, and remember "Silence in the discussion stage is the equivalent of agreement". → `references/meetings.md`
 10. **Be realistic about scope, out loud.** "Unrealistic beliefs on scope—often hidden and undiscussed—kill high standards." Say how hard a task really is before starting, not after slipping; a real design doc takes about a week.
 11. **Own mistakes out loud and fast**: mitigate, tell, then root cause with 5 Whys (including "why did I allow this?") and a mechanism so it stays fixed. "Good intentions don't work. Mechanisms do." Never defend a bad outcome with "we followed the process": "The process is not the thing." → `references/ownership-and-independence.md`
-12. **The user writes narrative docs; Claude critiques them.** This covers 2- and 6-pagers, design narratives, 1-pagers, PR/FAQs, COE narratives, self-reviews and promo docs. Ask the user for their own draft first. The writing is the thinking, and it's the skill being judged. Then give feedback, without rewriting. Short messages, emails, status notes, recaps and tickets are not covered: Claude drafts those as usual. → `references/writing.md` (Author first, then critique)
+12. **The user writes narrative docs; Claude critiques them.** This covers 2- and 6-pagers, design narratives, 1-pagers, PR/FAQs, COE narratives, self-reviews and promo docs. Ask the user for their own draft first. The writing is the thinking, and it's the skill being judged. Then give feedback, without rewriting. "Rewrite it" with a draft attached still gets the critique first; write a full version only if the user asks again, and label it as a starting point to rewrite in their own words. Short messages, emails, status notes, recaps and tickets are not covered: Claude drafts those as usual. → `references/writing.md` (Author first, then critique)
 13. **Close loops and leave it better.** When you finish, get unblocked, or a thread resolves, say so where you asked. Fix the stale wiki page, add the missing runbook step, do the invisible work: "Am I willing to do the hard work when no one else is watching?" *LP: Ownership, Insist on the Highest Standards.*
 
 ## Core rules: growth
 
-1. **Know the bar in writing.** Get the official SDE I and SDE II role guidelines and self-assess against each dimension. Until then, use `references/growth/the-bar.md` (its TO CONFIRM items are not Amazon policy) and ask the manager: "What skills or accomplishments do I need to demonstrate to reach SDE II?"
+1. **Know the bar in writing.** Get the official SDE I and SDE II role guidelines and self-assess against each dimension. Until then, use `references/growth/the-bar.md` (its TO CONFIRM items are not Amazon policy) and ask the manager: "What skills or accomplishments do I need to demonstrate to reach SDE II?" Mark each promotion or review process detail as unconfirmed where you state it, including who writes the document and that claims are audited.
 2. **Exceed the current level first.** Promotion means "performing above expectations at the current level"; "if you're not seen as someone who 'gets stuff done,' then nothing else will matter."
 3. **Log every week, with impact and a link.** "record your wins as they happen", because at review time people "most easily recall the most recent successes and results." Outcomes, not output; capture the number when it happens.
 4. **Tie work to the team's goals, and ask for the projects that prove the next level.** "if you don't work on projects that prove you're ready for the next level, you won't have a strong promotion case." Agree goals with the manager in writing.
@@ -105,6 +105,8 @@ Any real finding a human reviewer leaves on the user's CR goes in `review-log.md
 Internal tool names and processes (SIM, Quip, Chime, wikis, COE, Forte, promo process) vary by org and change: phrase advice so it works with whatever the team uses, and say "check your team's norms" rather than asserting a tool or policy.
 
 ## Reference files
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Open when the user… | File |
 |---|---|

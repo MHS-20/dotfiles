@@ -1,6 +1,6 @@
 ---
 name: distributed-systems
-description: "Use for any design or diff with a network call, queue, cache, replica or second store: timeouts, retries, idempotency, leases, consistency, replication, partitioning, messaging, sagas. Also for duplicates, lost writes, stale reads or cascading failures."
+description: "Use for any question, design or diff with a network call, queue, cache, replica or second store, even a quick one: timeouts, retries, idempotency, leases, consistency, replication, partitioning, messaging, sagas. Also for \"what if Redis or another dependency goes down?\", duplicates, lost writes, stale reads or cascading failures."
 ---
 
 # Distributed Systems
@@ -45,10 +45,10 @@ Not for: *should we split at all*, trade-off method, API contract and versioning
 5. **Multi-step operations.** Saga steps classified, compensations, isolation countermeasures, or a single-service transaction instead (`sagas-and-distributed-transactions.md`).
 6. **Resilience and capacity.** Bulkheads, breakers, shedding, degradation, redundancy, the availability and tail math, the cache-loss capacity check (`resilience-patterns.md`).
 7. **Evolution and rollout.** Message/storage compatibility during mixed versions, migration steps, rollback path, data backfills (`service-decomposition.md`, `data-models-and-storage.md` §3; mechanics → **devops-sre** `references/deployment-strategies-and-release-safety.md` §6–7).
-8. **Observability.** Correlation IDs, tracing, consumer lag, DLQ depth, too-few-requests alerts, per-customer anomalies.
+8. **Observability.** Correlation IDs, tracing, consumer lag, DLQ depth, too-few-requests alerts, per-customer anomalies. For money or derived data, add a periodic reconciliation against the system of record: a one-time repair doesn't show the next loss.
 9. **Review** with `checklists/distributed-design-review.md` and `references/common-mistakes.md`; write it up with `templates/system-design-writeup.md`.
 
-Reviewing someone else's design or diff: run steps 2–8 as questions; blockers are unknown-outcome handling, missing idempotency, dual writes, missing timeouts/bulkheads, unfenced locks, and *consistent*/*exactly-once* claims without a named guarantee.
+Reviewing someone else's design or diff: run steps 2–8 as questions; blockers are unknown-outcome handling, missing idempotency, dual writes, missing timeouts/bulkheads, retries stacked in more than one layer (give the total number of attempts), a fix for money or derived data with only a one-time repair (name the periodic check that shows the next case), unfenced locks, and *consistent*/*exactly-once* claims without a named guarantee.
 
 ## Disagreements map (each has an Apply line)
 
@@ -67,6 +67,8 @@ Reviewing someone else's design or diff: run steps 2–8 as questions; blockers 
 | Services decoupled vs "decoupling fallacy"; monolith first | `service-decomposition.md` §7 |
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|

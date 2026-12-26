@@ -1,6 +1,6 @@
 ---
 name: devops-sre
-description: "Use for CI/CD, deployments, rollouts and rollback, feature flags, SLOs, alerts, on-call, runbooks, incidents and postmortems, observability, backups, capacity, infrastructure as code, Kubernetes operations, or judging production readiness."
+description: "Use for any question about shipping or running software, even a quick one: CI/CD, deployments, rollouts and rollback, feature flags, SLOs, alerts, on-call, runbooks, incidents and postmortems, observability, backups, capacity, infrastructure as code, Kubernetes operations (probes, rolling updates, autoscaling), or judging production readiness."
 ---
 
 # DevOps and SRE
@@ -30,7 +30,7 @@ Not for: timeouts, retries, idempotency, circuit breakers, consistency (**distri
 2. **Let the error budget decide release pace.** Written, signed policy: within budget ship; budget for the trailing four weeks exhausted → halt all but P0 and security fixes; a single incident over 20% of budget gets a postmortem with a P0 action. → `slos-and-error-budgets.md` §6–7
 3. **Page only on urgent, actionable, user-visible symptoms.** Multiwindow multi-burn-rate SLO alerts (14.4× over 1 h / 6× over 6 h page; 1× over 3 days ticket), no `for:` on SLO alerts; causes go to dashboards or tickets; every alert has a runbook. → `references/alerting-and-on-call.md`
 4. **Keep on-call humane and bounded.** ≤ 2 incidents per shift, ≤ 50% ops work (target ⅓), rotations of 8 single-site or 5–6 per site across two, compensated, with builders on the pager. → `alerting-and-on-call.md` §8–9
-5. **In an incident, command first, mitigate before diagnosing.** Declare early; IC, ops, comms roles; live incident doc; roll back, drain or flag off as soon as you know where — "you only need to know the location of the root cause". → `references/incident-response-and-postmortems.md`
+5. **In an incident, command first, mitigate before diagnosing.** Declare early; IC, ops, comms roles; live incident doc; roll back, drain or flag off as soon as you know where — "you only need to know the location of the root cause". While the incident is running, answer in under about 200 words: the action, who does it, the message to post for the team, one line for support or customers now (not after recovery), how to check it, the fallback. Explanations and follow-ups come after recovery. → `references/incident-response-and-postmortems.md`
 6. **Learn blamelessly and close the loop.** Postmortem for every significant incident, systems not people, specific numbers, owned and prioritized action items, searchable archive. → `incident-response-and-postmortems.md` §9–12
 7. **Engineer toil away; automate safely.** Measure toil; refuse, simplify, self-serve, then automate; idempotent automation with blast-radius caps, rate limits, halt on unknown state and a big red button. → `references/toil-and-automation.md`
 8. **Integrate continuously on trunk; build once, promote.** Merge daily, < 3 short-lived branches, self-testing build ≤ 10 min, red build stops the line, flaky tests quarantined, the same immutable artifact (semver + SHA, never `latest`) promoted everywhere. → `references/ci-cd-pipelines.md`
@@ -48,7 +48,7 @@ Not for: timeouts, retries, idempotency, circuit breakers, consistency (**distri
 2. **Anchor on the SLO.** If none exists, propose one (`templates/slo-document.md`) before arguing about alerts, rollouts or freezes; most disputes resolve against the budget.
 3. **Read the relevant reference(s)** from the table below; apply its rules with concrete numbers.
 4. **Review with the checklist:** `checklists/production-readiness.md` (launches, onboarding), `checklists/release-change-review.md` (deploys, migrations, risky changes), `checklists/alert-review.md` (alerts), `checklists/postmortem-review.md` (postmortems).
-5. **Produce the artifact** from a template when one fits (SLO doc, error budget policy, runbook, incident doc, postmortem, ops review); otherwise give a plan with stages, owners, numbers, abort criteria and rollback.
+5. **Produce the artifact** from a template when one fits (SLO doc, error budget policy, runbook, incident doc, postmortem, ops review); otherwise give a plan with stages, owners, numbers, abort criteria and rollback. For a yes/no question (*do we ship?*, *is this setup fine?*), give the decision, the numbers behind it and the next steps, in under about 300 words; offer a draft message or rewritten text in one line instead of adding it.
 6. **Call out failure modes and trade-offs** using `references/common-mistakes.md` and the disagreements map; state when a practice is overkill for this team.
 7. **Hand off** to the owning skill for anything outside scope (retry design, profiling, security hardening, architecture).
 
@@ -73,6 +73,8 @@ In a review, treat these as blockers: changes that can't be rolled back without 
 | Error budgets vs safety-critical systems: "When the stakes are high, a conservative approach to achieving high reliability is warranted." | Apply: use budgets where failure costs money or time; where lives are at risk, use conservative engineering and hard gates instead. |
 
 ## References
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | File | Use it for |
 |---|---|

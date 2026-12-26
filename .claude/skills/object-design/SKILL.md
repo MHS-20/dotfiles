@@ -45,10 +45,13 @@ Where the guidance conflicts (DIP strictness, bijection vs role-specific models,
 3. **Design construction and wiring.** Constructor arguments, named constructors, where objects get created (one composition root / `main`).
 4. **Design the methods** as queries or commands, with domain names and specific types.
 5. **Pick a pattern only now**, from `references/patterns-catalog.md`, by the problem it solves; read its pitfalls.
-6. **Check** with `checklists/class-design-review.md` before reporting done or approving a diff.
-7. **Report** the design choice in a few words plus the trade-off accepted (e.g. "Strategy for fee schemes: one more interface, no edits to `Holding` when schemes change").
+6. **Keep the change to what the task needs.** Reshape only the code the new behavior touches. When a rule moves into an object, every existing caller must behave as before; if one would change, keep its extra condition at the call site, or ask first.
+7. **Check** with `checklists/class-design-review.md` before reporting done or approving a diff.
+8. **Report** the design choice in a few words plus the trade-off accepted (e.g. "Strategy for fee schemes: one more interface, no edits to `Holding` when schemes change"). Answer the question asked; put anything else you noticed in one line, or leave it out. Don't draft a message or reply for someone else unless asked.
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|

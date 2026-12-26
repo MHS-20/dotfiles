@@ -24,11 +24,11 @@ Not for: rules for writing new code (**code-quality**), deciding the target obje
 2. **Wear one hat at a time.** While refactoring, add no behavior and change no tests except for interface changes; when you spot a bug, write it down, don't fix it mid-refactor.
 3. **Take tiny steps; test after each; commit at green.** If a test fails and the cause isn't obvious, revert to the last green state and redo in smaller steps; never debug forward.
 4. **Separate structure from behavior in history.** Tidyings/refactorings go in their own commits or PRs, before (usually) or after the behavior change, each small enough to review fast.
-5. **Refactor for the next change, not for beauty.** Tidy first when it makes the change cheaper or you need to understand the code; tidy after when you'll be back soon; put big cleanups on a list for later; never refactor code that won't change.
+5. **Refactor for the next change, not for beauty.** Tidy first when it makes the change cheaper or you need to understand the code; tidy after when you'll be back soon; put big cleanups on a list for later; never refactor code that won't change. When you advise leaving code alone, name the file in this repo where the time would pay off, and why.
 6. **Name the smell and its cost, then pick the refactoring.** No smell is a rule violation by itself; act only when you can say what it makes harder in this change.
 7. **Know each refactoring's preconditions.** Overrides in the hierarchy, side effects in extracted expressions, reflection, shadowed fields, short-circuit evaluation and type conversions are where "safe" refactorings change behavior.
 8. **Trust tools only as far as you've checked them.** Automated refactorings are safe only for what the tool verifies; the manual edits between them are the risky part.
-9. **Don't change published interfaces in place.** Add the new one, make the old one delegate (never copy), deprecate, migrate callers, then delete.
+9. **Don't change published interfaces in place.** Any name another repo or job could import counts, constants included; if you can't see all the callers, treat it as published. Add the new one, make the old one delegate (never copy), deprecate, migrate callers, then delete.
 10. **Legacy code: change via seams, not surgery.** Identify change points → find test points → break dependencies → write tests → change and refactor. Prefer object seams; accept temporary scars, remove them once covered.
 11. **When you can't test the old code, add new code beside it.** Sprout or wrap a method/class, TDD it, and call it from the old code; leave a note that the old code is still untested.
 12. **Prefer many small refactors to a stop-the-world one.** Big refactors are nibbled over weeks alongside feature work, agreed by the team, with milestones that are each worth shipping and safe to pause at.
@@ -45,7 +45,7 @@ Where the guidance conflicts (tidy first vs after, review for tidying PRs, metho
 3. **Name the smell and target** (`references/smells-catalog.md`), pick refactorings (`references/refactoring-catalog.md` or `references/tidyings.md`), and write the step list; keep a parking-lot list for everything else you notice.
 4. **Execute the loop** (`references/safe-process.md`): one step → compile/test → commit; revert on surprise.
 5. **Make the behavior change** in its own commit/PR.
-6. **Clean up and hand off** (`checklists/refactor-pr.md`): remove scaffolding, describe the PR as structure-only, list deferred items.
+6. **Clean up and hand off.** Open `checklists/refactor-pr.md` and go through it before reporting: remove scaffolding, describe the PR as structure-only, list deferred items.
 7. Large or multi-team? Plan with `references/large-scale.md` first.
 
 ## Special cases
@@ -60,6 +60,8 @@ Where the guidance conflicts (tidy first vs after, review for tidying PRs, metho
 | Database/schema involved | Separate layer, accessors that fake the move, migrate data deliberately |
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|

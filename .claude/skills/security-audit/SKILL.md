@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: "Use when reviewing a diff, design, API, Dockerfile, manifest, CI config or dependency for security, handling untrusted input, auth, secrets or personal data, triaging CVEs or scanner output, or threat modeling. Defensive, for systems you own."
+description: "Use for any question or change with a security side, even a quick one: where to store tokens or secrets, \"is this exploitable?\", auth, untrusted input or uploads, personal data, dependency, supply-chain and CI risks, CVEs and scanner output, threat modeling, or reviewing a diff, design, API, Dockerfile, manifest or CI config for security. Defensive, for systems you own."
 ---
 
 # Security audit
@@ -36,7 +36,7 @@ Not for: retry/idempotency/consistency mechanics (**distributed-systems**; this 
 11. **The supply chain and the pipeline are attack surface.** Vet and pin dependencies, use an internal registry, patch KEV-first, hermetic ephemeral builds with provenance, sign and *verify at admission*, least-privilege CI with no secrets for untrusted code, SBOM + VEX. → `references/supply-chain-and-dependencies.md`
 12. **Containers are not a boundary by default.** Non-root, drop all capabilities, no privileged, host namespaces, writable hostPath or runtime sockets; RuntimeDefault seccomp; per-workload service accounts without automount; default-deny network policy; KMS-encrypted secrets; fail-closed admission. → `references/containers-and-kubernetes.md`
 13. **Collect less, log events not contents.** Minimize, set retention and deletion (backups included), anonymize properly, keep PII and secrets out of logs, keep audit logs append-only and separate, detect and notify. → `references/data-privacy-and-logging.md`
-14. **Rate findings honestly and fix the class.** A finding must cross a security boundary; severity = impact × exposure with a written rationale; no PoC required, no inflation; every fix comes with a root cause, a variant search, a regression test and a CI guardrail. → `references/security-review-method.md`
+14. **Rate findings honestly and hunt the class.** A finding must cross a security boundary; severity = impact × exposure with a written rationale; no PoC required, no inflation; every fix comes with a root cause, a variant search, a regression test and a CI guardrail. → `references/security-review-method.md`
 15. **Test that bad things fail.** Write tests that deny, reject and fail for every security control; boundary, invalid and extreme inputs; SAST/DAST/fuzzing where they pay off; pen tests for depth, with results turned into pipeline tests. → `security-review-method.md` §7
 
 ## Workflow
@@ -45,9 +45,9 @@ Not for: retry/idempotency/consistency mechanics (**distributed-systems**; this 
 2. **Model.** Sketch the DFD with trust boundaries; list entry points (routes, listeners, parsers, uploads, outbound fetches, consumers, IPC) and assets. For designs, use `templates/threat-model.md` and `checklists/threat-model-review.md`.
 3. **Hunt.** Walk inward from the most exposed entry points to the most valuable assets: input handling → injection sinks → authN → authZ per object → secrets and crypto → data exposure and logging → config and deployment (Dockerfile, k8s, CI) → dependencies. Sink-to-source for large code, source-to-sink for new endpoints. Use `checklists/security-review.md`.
 4. **Confirm.** Prove reachability of the sink *and* of the source by an attacker; check for guards elsewhere; write a failing test or minimal trigger where cheap; mark findings "unconfirmed" when they're reachable but unproven.
-5. **Rate.** Severity with exploitability + impact (CVSS or org metric), Must/Ought/Should, considering chains.
+5. **Rate.** Severity with exploitability + impact (CVSS or org metric), Must/Ought/Should, considering chains. *Critical*: remote, high impact, no login needed; or a login that anyone can get by signing up, when the flaw exposes many customers' data. *High*: needs a login or internal access, or high impact with conditions (IDOR on personal data, a leak between customer companies, SSRF to metadata behind a login). *Medium*: unusual preconditions or limited impact. *Low*: hardening. *Info*: no exploit path.
 6. **Report.** One-line appraisal first, then findings in `templates/security-finding.md` format: attack scenario, evidence (file:line), root cause, fix sketch, variant search, regression test.
-7. **Follow up.** Verify fixes, hunt variants repo-wide, add CI guardrails, record accepted risks with owner and expiry, update the threat model.
+7. **Follow up.** Verify fixes, hunt variants repo-wide (when asked to fix one finding, fix that one, list the variants with location and severity, and offer to fix them; include a variant in the same change only if asked or if it shares the same few lines), add CI guardrails, record accepted risks with owner and expiry, update the threat model. Record every "not affected" or false-positive verdict too (VEX or ignore entry: reason, owner, and the condition that would make it wrong), so the next scan doesn't raise it again.
 
 In a code review, treat these as blockers: injection with reachable untrusted input; missing or bypassable object-level authorization; authentication or session flaws; secrets in code, images or logs; TLS verification disabled; unsafe deserialization; SSRF to internal ranges; privileged or root containers with host access; over-broad cloud or K8s permissions for workloads; and secrets exposed to untrusted CI. Hardening gaps without an exploit path are reported as Low or Info, never as blockers.
 
@@ -69,6 +69,8 @@ In a code review, treat these as blockers: injection with reachable untrusted in
 | PoC before filing; fuzz early; SDR separate; bounty "no downside" | `security-review-method.md` §9 |
 
 ## References
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | File | Use it for |
 |---|---|

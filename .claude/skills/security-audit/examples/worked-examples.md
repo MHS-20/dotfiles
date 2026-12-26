@@ -11,7 +11,7 @@ def order(order_id):
     return jsonify(Order.query.get_or_404(order_id).to_dict())
 ```
 
-**Finding.** `api/orders.py:12`. Broken object-level authorization lets any logged-in customer read any order (name, address, items) by incrementing `order_id`. Sequential IDs make enumeration trivial. Severity High: authenticated, PII of all customers, trivially exploitable.
+**Finding.** `api/orders.py:12`. Broken object-level authorization lets any logged-in customer read any order (name, address, items) by incrementing `order_id`. Sequential IDs make enumeration trivial. Severity High: PII of all customers, trivially exploitable, but it needs a login and accounts are created only by staff. With open sign-up it would be Critical.
 
 **Fix.**
 ```python
@@ -101,7 +101,7 @@ jobs:
 ## 6. Sample report header
 
 > **Appraisal:** concerns. Fix F-1 and F-2 before release, held to *internet-facing, stores customer PII*. Positives: parameterized queries throughout, OIDC login with PKCE.
-> **Must:** F-1 IDOR on `/api/orders/{id}` (High). F-2 SSRF in `/preview` reaching instance metadata (Critical).
+> **Must:** F-1 IDOR on `/api/orders/{id}` (High; accounts are created only by staff). F-2 SSRF in `/preview` reaching instance metadata (Critical).
 > **Ought:** F-3 session cookie missing `__Host-` prefix and server-side idle timeout (Low).
 > **Should:** F-4 add CSP `frame-ancestors 'none'` (Info, defense in depth).
 > **Accepted risk:** plaintext between app and cache inside one pod, because pod-local loopback only. Revisit if the cache moves out of the pod.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: after evals round 2
+- Evals round 2: rule added to open only the needed files and sections; proposed edits applied (TechBooks/_evals/devops-sre/REPORT-R2.md).
+
+## 2026-12-26: evals round 1
+- Edits proposed in evals round 1 applied (list and reasons in TechBooks/_evals/devops-sre/REPORT.md).
+
 ## 2026-12-03: initial build (steps 3 + 3b of SKILLS_PLAN)
 
 - Built from 5 primaries (SRE, SRW, Accelerate, Fundamentals of DevOps and Software Delivery, DevOps Handbook 2nd ed.), 3 added books (Continuous Deployment, GitOps and Kubernetes, Kubernetes Best Practices), Logging in Action, and devops-sre chapters of 15 other books (see `sources.md`).

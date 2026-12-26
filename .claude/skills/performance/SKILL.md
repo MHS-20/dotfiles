@@ -1,6 +1,6 @@
 ---
 name: performance
-description: "Use for slow endpoints, high p99, memory growth, CPU or cost spikes, benchmarks and profiling, performance PRs and claims, caching or allocation tuning, or \"is this premature optimization?\". Sets targets, measures, then optimizes."
+description: "Use for any speed, memory or cost question, even about one loop, query or benchmark: \"make this faster\", slow code, SQL or endpoints, high p99, memory growth, CPU spikes, writing or reading benchmarks (JMH etc.), profiling, performance PRs and claims, caching or allocation tuning, \"is this premature optimization?\". Sets targets, measures, then optimizes."
 ---
 
 # Performance
@@ -38,13 +38,13 @@ Not for: whether replication/caching stays correct under failure, cache-loss cap
 
 ## Workflow
 
-1. **Frame.** What's slow or expensive, for whom, at what load? Write the requirement (`templates/performance-investigation.md` §2). Within budget or unsupported setup → stop.
-2. **Estimate.** Napkin math from latency constants, round trips, complexity, Little/Amdahl (`latency-budgets-and-compounding.md`).
+1. **Frame.** What's slow or expensive, for whom, at what load? Write the requirement (`templates/performance-investigation.md` §2). Within budget or unsupported setup → stop, and name the number at which to look again (derive it from the limit, for example "at a quarter of the time window" or "at 70% of the memory budget").
+2. **Estimate.** Napkin math from latency constants, round trips, complexity, Little/Amdahl (`latency-budgets-and-compounding.md`). State the expected result of the proposed change next to the target: "about 145 ms, under the 300 ms target". Say too what the numbers rule out ("the queries take under 1 ms, so indexes won't help").
 3. **Baseline.** Measure the distribution end to end, open-loop, in a production-like environment; CPU time, memory, cost (`measuring-and-percentiles.md`).
 4. **Locate.** Metrics → traces → profiles; CPU vs waiting; heap allocated vs in-use (`benchmarking-and-profiling.md`).
 5. **Choose the level.** Requirement, placement/round trips, algorithm/data structure, caching, memory, concurrency, async/prediction, code, OS/hardware — highest first (reference files below).
 6. **Change one thing, measure, keep or revert.** Microbenchmark the hot spot, compare statistically; confirm at macro level against the requirement.
-7. **Stop at the target**; add a regression guard; write it up (`templates/benchmark-report.md`).
+7. **Stop at the target**; add a regression guard (a benchmark or a count of queries or calls; a time limit in the unit tests only with a large margin); write it up (`templates/benchmark-report.md`).
 8. **Review** with `checklists/performance-change.md` and `references/common-mistakes.md`.
 
 Reviewing a perf PR or design: blockers are no target, single-run or averaged numbers, closed-loop load tests, benchmarks that can't fail or can be optimized away, unbounded queues/caches/concurrency, and unmeasured complexity on hot paths. Design-level inefficiencies (N+1, chatty APIs, wrong region, O(n²) on unbounded input) are flagged even without a profile.
@@ -67,6 +67,8 @@ Reviewing a perf PR or design: blockers are no target, single-run or averaged nu
 | Scale up vs out; embedded vs client–server DB | `colocation-and-data-placement.md` §7 |
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|

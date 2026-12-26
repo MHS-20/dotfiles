@@ -92,7 +92,7 @@ Contents: 1 Get things done first · 2 Brag doc · 3 Making work visible · 4 Ho
 
 ## 8. Raises
 
-- **Ask when the company is doing well and your boss can fight for you.** Back it with market data and quantified contributions.
+- **Ask when the company is doing well and your boss can fight for you.** Back it with market data and quantified contributions. One offer isn't market data: name it as an offer or leave it out, but don't call it "the market".
 - **Bring data, not need:** "I want a 10% raise because, based on my research, that represents the average salary for this gig elsewhere in the industry." "No one cares what you need."
 - **If told no, ask what would need to change, email a summary, and cite it next time.**
 - **Give and take:** to ask for something, put something on your side of the lever.

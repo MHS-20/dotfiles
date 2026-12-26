@@ -1,6 +1,6 @@
 # Promo case
 
-**Skeleton. TO CONFIRM**: the official promo document template, who writes it (usually the manager), who gives feedback on it (and at what level), the committee, and the minimum time in level.
+**Skeleton. TO CONFIRM**: the official promo document template, who writes it (usually the manager), who gives feedback on it (and at what level), the committee, whether claims are audited, and the minimum time in level.
 
 Until then, keep `drafts/promo-doc-draft.md` (template) growing from the log so the manager has material when the time comes.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: after evals round 2
+- Evals round 2: rule added to open only the needed files and sections; proposed edits applied (TechBooks/_evals/object-design/REPORT-R2.md).
+
+## 2026-12-26: evals round 1
+- Edits proposed in evals round 1 applied (list and reasons in TechBooks/_evals/object-design/REPORT.md).
+
 ## 2026-11-30 — initial build (step 3 + 3b coverage in one pass)
 - Built from ODSG (full extract), GoF (all 23 patterns incl. Implementation/Related, ch. 1–2, 29), Clean Architecture (ch. 5, 7–11, 20–24, 26, 32), Clean Code 2e (ch. 12, 13, 19, 26), Refactoring Guru (OO smells + generalization techniques), SGS ch. 9, Clean Code Cookbook (ch. 2, 3, 10.3, 14, 15, 19, 24.1), Code Complete ch. 6.
 - 8 reference files, checklist, 8 good/bad pairs. Disagreements recorded with Apply lines: DIP strictness (CA vs ODSG/GoF/CC2), bijection vs role-specific models (CCC vs CA/ODSG), ORM no-arg constructors (CCC vs CA), empty hooks (CCC vs GoF), nulls (CCC vs GCBC/ODSG), CA vs ODSG layer ceremony.

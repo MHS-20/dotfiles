@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: "Use on every task that writes or edits source code, in any language, including small fixes. The default engineering bar: simple solutions, deep modules, clear names, honest comments, sound error handling, no code smells, race safety."
+description: "Use before writing or changing source code in any language, in a file or in a chat reply, however small: a one-line fix, a new parameter, a rename, a script, a race condition in a pasted snippet. The default engineering bar: simple solutions, deep modules, clear names, honest comments, sound error handling, no code smells, race safety."
 ---
 
 # Code Quality
@@ -38,9 +38,11 @@ Where the guidance conflicts (function size, comment volume), see the "Disagreem
 1. **Before writing:** read the neighbouring code and its conventions; for anything non-trivial, consider two designs and pick the simpler interface ("design it twice").
 2. **While writing:** apply the core rules; open a reference file only when the topic comes up (table below).
 3. **Before reporting done:** run `checklists/before-finishing-a-change.md`. Fix what fails, or name it as a known trade-off.
-4. **Report** in a few words; the diff shows the work.
+4. **Report** in at most 150 words: what changed and why, in two or three sentences; what you couldn't verify; and only the open points the user has to act on. Don't describe the tests, the helper functions or behavior that was already there; the diff shows them. If the right answer is to change nothing, say so and why; don't offer an optional rewrite.
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|

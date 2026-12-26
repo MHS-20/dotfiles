@@ -1,6 +1,6 @@
 # Team review process
 
-Use this when the question is about how the team reviews: setting up or fixing a process, delays, approvals, emergencies, metrics, style guides, and pairing or mobbing. Most of it matters more to a tech lead (see tech-lead-coach once it exists), but a junior can spot and raise these problems.
+Use this when the question is about how the team reviews: setting up or fixing a process, delays, approvals, emergencies, metrics, style guides, and pairing or mobbing. Most of it matters more to a tech lead (see **tech-lead-coach**), but a junior can spot and raise these problems.
 
 **Contents:** Setting up a process · Roles and their contracts · Team working agreement · How reviews go wrong · Delays and their fixes · Loopholes and metrics · Emergencies · Approvals at scale · Style guides and readability · Pairing and mobbing
 

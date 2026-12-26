@@ -99,6 +99,7 @@ Write down what contributors otherwise learn only by being rejected.
 - **Losing maintainers "is inevitable"** (burnout, job changes, death: Rake's Jim Weirich). Plan for it.
 - **Keep at least two active owners with real context, and update OWNERS when people move.** *Why:* Google's two-owner rule failed when both owners moved on and nobody updated the file, then a security upgrade came due.
 - **Grow maintainers from contributors.** They come from people who triage, review and stick around. Give commit access to steady triagers; Rails did.
+- **Hand over in steps:** triage first, then commit rights, publishing rights last, and two owners before you leave. Someone new who is in a hurry to publish is a reason to wait. (Reviewer judgment.)
 - **Record decisions where future maintainers will find them** (PR descriptions, CHANGELOG, design notes). Even so, nothing fully replaces "someone who was there at the time of the decision".
 - **Say when you're away or done.** Post a pinned status, name a backup, or archive the repo with a pointer to a maintained fork. *Why:* a vacation or abandonment looks identical to ghosting from outside. (Reviewer judgment, from the causes listed in.)
 - **Funding is unsolved** (sponsors, foundations, company time). Sustainable models are still being worked out.

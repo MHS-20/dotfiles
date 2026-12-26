@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Use when reviewing, checking or auditing code or a PR (after a feature or fix, before a merge, second opinion), preparing a PR for review, replying to review comments, or setting up a team's review process. Produces a structured report."
+description: "Use when reviewing, checking or auditing code or a PR (after a feature or fix, before a merge, second opinion), wording a review comment, replying to one, preparing a PR for review, or setting up a team's review process. Produces a structured report for reviews."
 ---
 
 # Code Review
@@ -17,6 +17,8 @@ Review complements CI; it doesn't replace it. Machines check what machines can; 
 | **Author** | Preparing or opening a PR, writing a PR title/description, splitting a large change | `references/pr-authoring.md`, `checklists/author-before-requesting.md`, `checklists/definition-of-done.md`, `templates/pr-description.md` |
 | **Respond** | Review comments came back on the user's PR | `references/receiving-feedback.md` |
 | **Process** | The team's review process: setting one up, delays, approvals, emergencies, metrics, style guides, pairing/mobbing, AI reviewers | `references/team-process.md`, `templates/team-working-agreement.md`, `references/ai-reviews.md` |
+
+Open only the files of the mode you are in, and of those only what this change needs. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 ## Core rules
 
@@ -68,7 +70,7 @@ Review complements CI; it doesn't replace it. Machines check what machines can; 
 
 ## Report format
 
-Always use this structure, even when a section has no findings:
+In Review mode, always use this structure, even when a section has no findings. In Author, Respond and Process mode, answer the question directly and don't add a report:
 
 ```
 # Code Review: <scope — file, PR, or feature name>
@@ -85,7 +87,7 @@ Ordered by severity. Each one: `<signal>: file:line — request. rationale. expe
 - levelup: …   (non-blocking)
 
 ## Definition of done
-Only the items that are missing or not true, each marked `needs change:` or `needs rework:`. Write "All items met or N/A" when nothing is missing.
+Only missing items that are not already a finding above, each marked `needs change:`. Then one line naming the boxes the author ticked that the diff shows are not true (`needs rework:`). Write "All items met or N/A" when nothing is missing.
 
 ## SOLID and smells
 Only principles or smells with an actual finding: name, location, concrete cost, suggested refactoring.
@@ -116,7 +118,7 @@ What couldn't be evaluated with confidence and exactly what would resolve it (a 
 - **design-decisions**: for design docs, RFCs, ADRs and architecture-shaped PRs (new services, API contract changes, data ownership, migrations), run its `checklists/design-review.md`.
 - **refactoring**: owns the full smells catalog (`references/smells-catalog.md`) and refactoring mechanics; review refactor PRs with its `checklists/refactor-pr.md`. `what-to-look-for.md` §10 keeps only the reviewer's short form.
 - **testing**: what good tests look like; depth checklist `checklists/before-merging-tests.md`.
-- **tech-lead-coach**: running the team process beyond review (once built).
+- **tech-lead-coach**: running the team process beyond review, feedback to people, working agreements.
 - **commit-messages**: commit headers; PR titles use the same type prefixes.
 - **status-update**: how to report findings and check before acting on them.
 - **never-guess**: what goes into "Open questions" instead of an assumption.

@@ -78,6 +78,8 @@ Sources for the structure:. Why each section exists is in the comment under it; 
 ---
 
 ## When NOT to write a design doc
+These are defaults for when the format is open. If the user explicitly asks for a doc, say in one line that less would do, then write about a page.
+
 - **Two-way door with a small blast radius:** a PR description or a short ADR is enough.
 - **Short-lived code** (weeks to months), or a small team deeply experienced in this domain: low detail, low formality.
 - **The question can be answered faster by a prototype.** Prototype first, then write up what you learned.

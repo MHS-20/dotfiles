@@ -30,9 +30,9 @@ Not for: production testing such as canaries, probers, load and chaos tests (**d
 10. **Write readable tests: behavior-and-outcome names, visible arrange/act/assert, no logic, relevant data only, clear failure messages; DAMP over DRY.** *Why:* an unclear failing test gets deleted, revealing it never had value.
 11. **Treat test code as production code, but never let production code depend on or bend for tests** (no test-only members, switches or "visible for testing").
 12. **Design for testability: separate decisions from side effects, inject dependencies, keep untestable edges thin.** A hard-to-write test is design feedback.
-13. **Tests ship with the code they cover, in the same change; bug fixes start with a failing test that reproduces the bug.** *Why:* "Test Later" means "Test Never".
+13. **Tests ship with the code they cover, in the same change; bug fixes start with a failing test that reproduces the bug.** *Why:* "Test Later" means "Test Never". For a race, force the bad interleaving (a barrier, a blocked fake) so that the test fails every time without the fix.
 14. **Keep the mix pyramid-shaped by default, and add larger tests only for what unit tests can't see** (wiring, configuration, real contracts with other teams).
-15. **Keep every test only if its value clearly beats its upkeep; delete redundant, trivial and coverage-only tests.**
+15. **Keep every test only if its value clearly beats its upkeep; delete redundant, trivial and coverage-only tests.** When asked to improve a suite that is already sound, say so in a few sentences and stop; don't list what every test covers. Add a test only for documented behavior or a likely mistake; if the expected result isn't documented, ask instead of pinning what the code does today.
 
 Where the guidance conflicts (London vs classical mocking, what a "unit" is, coverage targets, TDD strictness, private methods, test-only accessors, "should" names, shared setup, multiple acts, in-memory DBs, pyramid vs trophy), each reference file states both sides and an **Apply** line.
 
@@ -61,6 +61,8 @@ Where the guidance conflicts (London vs classical mocking, what a "unit" is, cov
 | Performance, load, chaos, canaries | Out of scope → performance, devops-sre |
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|

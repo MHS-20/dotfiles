@@ -46,7 +46,7 @@ Contents: 1. Stance · 2. Design review (SDR) · 3. Code review · 4. Rating fin
 - **Triage policy**: "'just fix it' is a great standing policy" *(digest)*. Fix bugs near privileged code or assets, chain candidates and toss-ups; defer only isolated, verified-harmless ones; assign investigation instead of debating hypotheticals. Fragility near critical assets gets fixed aggressively (vulnerability chains).
 - **Remediation SLOs per severity**; "no time" is not an exception.
 - **Don't inflate.** An exaggerated CVE made node-ip's maintainer archive the repo; inflation costs trust. "not all buffer overflows are exploitable, and the impact might simply be a crash" *(digest)*.
-- **Severity labels used in this skill**: *Critical* (remote, unauthenticated, high impact, e.g. SQLi on a public endpoint, auth bypass, RCE, secret in a public repo); *High* (authenticated or adjacent-network, or high impact with conditions: IDOR on PII, SSRF to metadata); *Medium* (needs unusual preconditions or limited impact); *Low* (defense in depth, hardening); *Info* (no exploit path; note only). Each label carries its exploitability + impact reasoning.
+- **Severity labels used in this skill**: *Critical* (remote, unauthenticated, high impact, e.g. SQLi on a public endpoint, auth bypass, RCE, secret in a public repo; also a flaw behind a login that anyone can get by signing up, when it exposes many customers' data); *High* (authenticated or adjacent-network, or high impact with conditions: IDOR on PII, a leak between customer companies, SSRF to metadata behind a login); *Medium* (needs unusual preconditions or limited impact); *Low* (defense in depth, hardening); *Info* (no exploit path; note only). Each label carries its exploitability + impact reasoning.
 
 ## 5. Writing findings
 
@@ -60,6 +60,7 @@ Contents: 1. Stance · 2. Design review (SDR) · 3. Code review · 4. Rating fin
 ## 6. After a fix
 
 - **Hunt the class, not the instance.** "If a developer made a mistake that caused a vulnerability, they likely made that mistake elsewhere in the codebase, too" *(digest)*. Pen-test response levels: fixing only the listed bugs is level 1 (testers find some of each kind); **level 2 = find similar bugs (grep, add to the pipeline); level 3 = systemic learning** (retro, update checklists and pipeline).
+- **Report variants, don't fix them unasked.** When the request names one finding, fix that one and list the variants with location and severity, then offer to fix them. Include a variant in the same change only if asked or if it shares the same few lines. Small security PRs are easier to review and roll back.
 - **A security fix PR is complete only with**: root cause; a variant rule (Semgrep/CodeQL, exact → general) run over the repo, with its blind spots reported; a regression test that generalizes beyond the exact exploit (Bobby Tables variants); the rule kept in CI as a guardrail. Probe for similar bugs *before* release ("releasing a fix will be a big clue" *(digest)*).
 - **Check the patch is complete.** Insufficient patches and regressions happen (iOS 12.4 reintroduced a bug fixed in 12.3).
 - **Tool-ify each new bug class** (lint rule, compiler warning, banned API).

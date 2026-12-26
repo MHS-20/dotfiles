@@ -1,6 +1,6 @@
 # Team practices
 
-Shared standards, review norms, disclosure, policy, adoption and measurement when a team develops with agents. Leading the adoption program and team shape → **tech-lead-coach** (not built yet). PR process → **code-review**. CI/CD → **devops-sre**. License compliance and data protection depth → **security-audit**.
+Shared standards, review norms, disclosure, policy, adoption and measurement when a team develops with agents. Leading the adoption program and team shape → **tech-lead-coach** `references/technical-direction.md` §6–7. PR process → **code-review**. CI/CD → **devops-sre**. License compliance and data protection depth → **security-audit**.
 
 Format: **Rule** → *Why* →. Quotes are verbatim.
 

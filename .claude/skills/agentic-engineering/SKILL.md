@@ -28,7 +28,7 @@ Not for: building AI products, agents, RAG or MCP servers, or LLM internals; PR 
 2. **Name the mode first: throwaway prototype or production.** Vibe coding is fine only when there's no codebase, no business and no team at stake; spikes are thrown away and rebuilt from a spec. → `references/failure-modes.md` §1
 3. **Write intent, constraints and done before prompting.** Outcomes not steps; the constraints the agent can't see; a pass/fail target (test, build, linter, screenshot); out of scope. "The most common failure mode in AI-assisted development is that the agent violates a constraint it does not know about." → `working-with-agents.md` §3–4
 4. **Spec what's worth it, with the agent interviewing you.** >30 min of agent work, public interfaces, shared infra or non-obvious constraints → spec.md with testable criteria (failure, concurrency, observability, rollback for risky work), then build in a fresh session. Still exploring → spike first. → `references/spec-driven-development.md`
-5. **Plan before code; review the plan for fit, real trade-offs, order and gaps.** Plans are the cheapest place to correct; a plan that exposes a spec gap means fix the spec. → `references/task-sizing-and-planning.md` §3, `checklists/plan-review.md`
+5. **Plan before code; review the plan for fit, real trade-offs, order and gaps.** Plans are the cheapest place to correct; a plan that exposes a spec gap means fix the spec. When the task includes a migration, auth or a public contract, the brief itself says: write the plan first and wait for approval. → `references/task-sizing-and-planning.md` §3, `checklists/plan-review.md`
 6. **One logical change per session and per PR.** Split when the done check needs "and" twice or spans layers; ask for one verifiable piece at a time; commit each accepted step. → `task-sizing-and-planning.md` §1–5
 7. **Engineer context: lean, non-obvious, versioned.** CLAUDE.md under ~200 lines with the test command and rules-with-reasons; must-hold rules as deny rules, hooks or CI; skills for procedures; few tools; slice payloads; files over chat memory. → `references/context-engineering.md`, `templates/CLAUDE.md`
 8. **Steer by diagnosis and reset early.** Find the missing case, constraint or context instead of rephrasing; interrupt after three same-cause failures; `/clear` after two failed corrections; handoff file + fresh session when the context rots; prefer edits to regeneration. → `working-with-agents.md` §6, `context-engineering.md` §7
@@ -42,7 +42,7 @@ Not for: building AI products, agents, RAG or MCP servers, or LLM internals; PR 
 
 ## Workflow
 
-1. **Frame.** What's the task, its risk and reversibility, and is it production? Trivial → just do it (or a one-paragraph brief). Should a human do the core? (rule 1)
+1. **Frame.** What's the task, its risk and reversibility, and is it production? Trivial → just do it (or a one-paragraph brief). Should a human do the core? (rule 1) If the answer is "leave it" or "add nothing", say so, give the reasons in at most five lines and stop: no table, and no message or document that wasn't asked for.
 2. **Brief.** Run `checklists/before-delegating.md`. Non-trivial → interview into `spec.md` (`templates/agent-task-brief.md`), then a fresh session.
 3. **Plan.** Plan mode or plan.md; review with `checklists/plan-review.md`; tasks with done checks.
 4. **Execute.** Small steps, `make check` each time, commits as checkpoints; interrupt loops; handoff file across sessions.
@@ -68,6 +68,8 @@ When auditing a setup or someone's workflow, treat these as blockers: production
 | AI-heavy learning vs. AI-free practice; juniors managing agents early | `junior-growth-with-ai.md` §6 |
 
 ## References
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | File | Use it for |
 |---|---|
@@ -103,4 +105,4 @@ When auditing a setup or someone's workflow, treat these as blockers: production
 - **work-coach**: personal learning and career (`references/learning-and-growth.md`, `references/debugging-process.md`).
 - **design-first**: the user leads design checkpoint by checkpoint before the agent codes.
 - **own-the-project**: studying an AI-written codebase until you can defend it.
-- **tech-lead-coach** (not built yet): leading AI adoption, team shape and resistance.
+- **tech-lead-coach** `references/technical-direction.md` §7: leading AI adoption, team shape and resistance.

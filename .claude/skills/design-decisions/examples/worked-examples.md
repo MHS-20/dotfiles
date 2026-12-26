@@ -109,7 +109,7 @@ The original framing question was "Which is more important—isolating the assig
 - **Adding a retry with a request ID to an internal client** (two-way door, one team): describe it in the PR.
 - **A one-off migration script with a lifetime of weeks:** low detail and formality (CCo Table 5-2); a comment in the script header plus a short e-mail summary of what was decided.
 - **"Will library X handle our 1,000 tx/s?"** Write a two-day throwaway prototype with that exact question, then a paragraph with the result.
-- **Write one anyway** if the change creates or changes a contract other teams consume, touches data ownership, or is likely to be questioned later (Groundhog Day risk).
+- **Write one anyway** if the user explicitly asks for it (about a page, after one line saying that a PR note would do), or if the change creates or changes a contract other teams consume, touches data ownership, or is likely to be questioned later (Groundhog Day risk).
 
 ---
 

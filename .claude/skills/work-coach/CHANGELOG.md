@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26: after evals round 2
+- Evals round 2: rule added to open only the needed files and sections; proposed edits applied (TechBooks/_evals/work-coach/REPORT-R2.md).
+
 ## 2026-12-01 — v0.1 build + coverage pass (SKILLS_PLAN steps 3 + 3b)
 - Built SKILL.md (15 core rules, workflow, disagreement map, reference index), 13 references (stuck-and-asking-for-help, starting-a-task-and-estimating, status-and-standups, getting-reviewed, 1on1s-and-feedback, mistakes-and-incidents, onboarding, learning-and-growth, visibility-and-brag-doc, habits-and-energy, writing-and-communication, debugging-process, phases), templates (brag-doc, weekly-reflection, 1on1-agenda), examples/worked-scenarios.md, sources.md.
 - Sources: listed in TechBooks/SKILLS_PLAN.md.

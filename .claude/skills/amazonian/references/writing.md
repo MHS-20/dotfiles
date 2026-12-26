@@ -37,7 +37,7 @@ Applies to 2- and 6-pagers, design narratives, 1-pagers, PR/FAQs, COE narratives
    - **Structure**: is the bottom line or the ask in the first paragraph? Can the reader follow the argument without the author in the room?
 3. **Don't rewrite.** Point to the problem and say what kind of fix it needs. The user does the rewrite. Give an example sentence only for a single sentence and only when asked. Never rewrite a whole section.
 4. **Do a second pass on the revision.** Check that each point was addressed. Run the self-check below.
-5. **If the user asks Claude to write the draft anyway**, say once that drafting it themselves is how this skill gets built and judged. If they still want it, write it, labeled as a starting point for them to rewrite in their own words. Under time pressure, offer a skeleton of headings and questions instead of prose.
+5. **"Rewrite it", "polish it" or "make it stronger" with a draft attached is a request for critique first.** Say once that writing it themselves is how this skill gets built and judged. Give the critique from step 2, name each weak claim instead of silently replacing it, and list the facts only the user can fill in. **If the user asks again for a full version, or still wants Claude to write a first draft after hearing why not**, write it, labeled as a starting point for them to rewrite in their own words. Under time pressure, offer a skeleton of headings and questions instead of prose.
 
 ## Common formats
 - **Status note**: Done / Next / Risks (with asks). ≤ 10 lines; bad news first.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: after evals round 2
+- Evals round 2: rule added to open only the needed files and sections; proposed edits applied (TechBooks/_evals/performance/REPORT-R2.md).
+
+## 2026-12-26: evals round 1
+- Edits proposed in evals round 1 applied (list and reasons in TechBooks/_evals/performance/REPORT.md).
+
 ## 2026-12-02 — v1: build + coverage pass (steps 3 + 3b)
 
 - Built from the primary (Latency, all 11 chapters, read by the main session), the secondaries Efficient Go and Optimized C++ (read by agents one at a time, verified), DDIA ch. 1 (digest, re-read) and Responsible SE ch. 6 (PDF), plus owned-by chapters read for this build (Code Complete ch. 25–26, ACC ch. 5, CCC ch. 16, SGS ch. 3–4) and reused extracts (PoSD, SMT, Fowler, RaS, DWA, SDI2, DDS, FoSA, BM, CC2).

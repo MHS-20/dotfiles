@@ -1,6 +1,6 @@
 ---
 name: open-source
-description: "Use when the user files an issue or opens or answers a PR on a public project, picks a project to contribute to, maintains or launches a repo, handles licensing, SemVer or community conflict, or asks about open source and their career."
+description: "Use for any question about a public or open-source project, even a quick one: filing an issue, opening or answering a PR, picking a project to contribute to, maintaining, launching or versioning a published package (SemVer, breaking changes, dropping support), licenses and copying code between projects, community conflict, or open source and the user's career."
 ---
 
 # Open source
@@ -41,7 +41,7 @@ Rules marked *reviewer judgment* in the reference files (licensing facts, the CL
 
 1. **Identify the role and the moment:** contributor or maintainer; before filing, before the PR, waiting, in review, rejected, launching. Open the matching reference (table below).
 2. **Read the project before advising:** if a repo is named, check its README, CONTRIBUTING, templates, recent merged and closed PRs and maintainer tone (use `gh` when available). Advice that contradicts the project's written rules is wrong for that project.
-3. **Give the next action and the exact words.** Draft the issue, PR description or comment in the project's conventions (`templates/`, `examples/scripts-and-scenarios.md`).
+3. **Give the next action and the exact words.** Draft the issue, PR description or comment in the project's conventions (`templates/`, `examples/scripts-and-scenarios.md`). In a draft, never state a result that isn't true yet. Write a placeholder instead, such as `<paste the test result>`.
 4. **Name the trade-off and the "when not to"**, using the disagreement table. Don't present one book's stance as universal.
 5. **Check outward-facing actions with the user before posting.** Comments, PRs and issues are public and permanent. Draft, show, and post only with approval.
 6. **Close the loop:** what to log for visibility at work (work-coach brag doc) and when to check back.
@@ -59,6 +59,8 @@ Rules marked *reviewer judgment* in the reference files (licensing facts, the CL
 | SemVer | De facto standard; lossy estimate that over- and under-promises | Use it, publish a compatibility promise, count behavior changes, test dependents for risky changes. `maintaining-a-project.md` §5 |
 
 ## Reference files
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Open when the user… | File |
 |---|---|

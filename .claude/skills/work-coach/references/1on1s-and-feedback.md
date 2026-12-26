@@ -45,6 +45,7 @@ Contents: 1 Running your 1:1s · 2 Making your manager an ally · 3 Asking for f
   - Translate it into an action. "You could have done it faster" may mean "you didn't share when you encountered a delay".
 - **Ask clarifying questions before explaining your reasoning,** and thank them even if you don't take the suggestion.
 - **Don't deny negative feedback straight away.** Even if it's wrong, "that's still the image you're transmitting". Ask how they reached the conclusion; if it's valid, ask them for advice.
+- **Check what your manager actually knew.** For each example you want to use, ask: did I tell them, or only the PM or the team? A delay they heard about from someone else can be the whole reason for the comment.
 - **Separate the lesson from the tone.** "There is always a nugget of wisdom in negative feedback… ignore the negative coating."
 - **Feedback is opinion, not a directive.** "You do not need to agree with it." If you disagree, explain why, because they may be missing context.
 - **Recurring themes in reviews that you haven't addressed are the warning sign** of feedback resistance.

@@ -39,14 +39,14 @@ Not for: class design, SOLID, GoF patterns, layers inside one service (**object-
 
 ## Workflow
 
-1. **Size the process.** Is this a two-way door inside one team? Then a PR note is enough. Otherwise use an ADR, or a design doc for multi-team or one-way decisions (`templates/`). Choose the review flow: prototype → doc, doc → wait, doc ∥ build, or build → record.
+1. **Size the process.** Is this a two-way door inside one team? Then a PR note is enough. If the user explicitly asked for a design doc anyway, write a short one (about a page: problem, options, decision with its reason, how to reverse it) and open the reply with one line: "a PR note would have been enough here, because this is cheap to reverse". Otherwise use an ADR, or a design doc for multi-team or one-way decisions (`templates/`). Choose the review flow: prototype → doc, doc → wait, doc ∥ build, or build → record.
 2. **Frame:** problem, evidence, business driver, capability requirements, life span, scale, glossary (`references/tradeoff-analysis.md` §2, `systems-thinking.md` §2).
 3. **Pick the driving characteristics** and their measures (`architecture-characteristics.md`).
 4. **Generate options**, including do-nothing; sketch boundaries and contracts for each (`modularity-and-boundaries.md`, `api-design.md`, `team-and-architecture.md`).
 5. **Compare** in a table with numbers and risk; check second-order effects; decide what needs a spike (`tradeoff-analysis.md`, `reversibility-and-tracer-bullets.md`).
 6. **Decide** with the named decider; reduce to a bottom line stakeholders can choose.
 7. **Write it down** (ADR or design doc) with compatibility, rollout, rollback, failure modes, observability, cost, a compliance check and a revisit trigger.
-8. **Review** with `checklists/design-review.md`; fix blockers before approving.
+8. **Review** with `checklists/design-review.md`; fix blockers before approving. In a review, lead with the verdict and the blockers; leave out what doesn't change the decision.
 9. **After launch:** check the success metrics on the review date; supersede or confirm the ADR.
 
 When reviewing someone else's design, run steps 2–8 as questions, raise blockers first, and give reasons with every objection ("You might create a bottleneck if…"). See `examples/worked-examples.md` §8.
@@ -68,6 +68,8 @@ When reviewing someone else's design, run steps 2–8 as questions, raise blocke
 | Prototype robustness vs MVP reliability | `reversibility-and-tracer-bullets.md` §5 |
 
 ## References (load on demand)
+
+Open only what the task needs: usually one or two files, none when this file is enough. When a pointer names a section (§), find its heading with Grep and read only that part. Do the same in any other long file; read a short one whole.
 
 | Topic | File |
 |---|---|
@@ -91,7 +93,7 @@ When reviewing someone else's design, run steps 2–8 as questions, raise blocke
 - **refactoring** for executing extractions and large migrations safely.
 - **testing** for contract tests and test strategy depth.
 - **distributed-systems** for the mechanics behind a decision: sagas and compensation (`sagas-and-distributed-transactions.md`), consistency models (`transactions-and-consistency.md`), messaging and idempotency (`messaging-and-events.md`), retries and timeouts (`service-communication.md`), replication and partitioning, DB-split and strangler steps (`service-decomposition.md`), and `checklists/distributed-design-review.md` for designs with network calls.
-- **performance**: requirements and budgets, napkin numbers, measuring percentiles (`references/latency-budgets-and-compounding.md`, `measuring-and-percentiles.md`). **security-audit**: threat model and security review of designs (`references/threat-modeling.md`, `checklists/threat-model-review.md`), API authN/Z and signing mechanics (`references/api-security.md`, `authentication.md`). **devops-sre**: rollout, rollback and flag mechanics (`references/deployment-strategies-and-release-safety.md`), SLOs (`references/slos-and-error-budgets.md`), production readiness (`checklists/production-readiness.md`), platform teams (`references/platform-and-cluster-operations.md`). **tech-lead-coach** *(once built)*.
+- **performance**: requirements and budgets, napkin numbers, measuring percentiles (`references/latency-budgets-and-compounding.md`, `measuring-and-percentiles.md`). **security-audit**: threat model and security review of designs (`references/threat-modeling.md`, `checklists/threat-model-review.md`), API authN/Z and signing mechanics (`references/api-security.md`, `authentication.md`). **devops-sre**: rollout, rollback and flag mechanics (`references/deployment-strategies-and-release-safety.md`), SLOs (`references/slos-and-error-budgets.md`), production readiness (`checklists/production-readiness.md`), platform teams (`references/platform-and-cluster-operations.md`). **tech-lead-coach**: facilitating the design review and holding a decision (`references/running-design-discussions.md`), roadmap and debt (`references/technical-direction.md`).
 - **open-source** `references/maintaining-a-project.md` §5 for SemVer and compatibility promises of published libraries.
 - **code-review** for PR-level review mechanics and comment writing.
 - **agentic-engineering**: specs written for coding agents (`references/spec-driven-development.md`, `templates/agent-task-brief.md`); this skill keeps design docs and ADRs.

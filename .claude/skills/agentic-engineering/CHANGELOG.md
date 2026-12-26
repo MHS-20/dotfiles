@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: after evals round 2
+- Evals round 2: rule added to open only the needed files and sections; proposed edits applied (TechBooks/_evals/agentic-engineering/REPORT-R2.md).
+
+## 2026-12-26: evals round 1
+- Edits proposed in evals round 1 applied (list and reasons in TechBooks/_evals/agentic-engineering/REPORT.md).
+
 ## 2026-12-03: initial build (steps 3 + 3b of SKILLS_PLAN)
 
 - Built from 2 primaries (AI-Native Software Engineering, Beyond Vibe Coding; both read in full by the main session), 2 secondaries (AI-Assisted Programming, Generative AI for Software Development; read in full by agents), the Anthropic Claude Code docs (fetched 2026-12-03), and the agent-routed chapters of Clean Code 2e, The Effective Software Engineer, Fundamentals of DevOps and Looks Good to Me (see `sources.md`).

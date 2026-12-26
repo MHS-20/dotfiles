@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: after evals round 2
+- Evals round 2: rule added to open only the needed files and sections; proposed edits applied (TechBooks/_evals/distributed-systems/REPORT-R2.md).
+
+## 2026-12-26: evals round 1
+- Edits proposed in evals round 1 applied (list and reasons in TechBooks/_evals/distributed-systems/REPORT.md).
+
 ## 2026-12-02 — v1: build + coverage pass (steps 3 + 3b)
 
 - Built from all four primaries (DDIA from the Notion digest; TDS from the PDF; BM and MP from the Notion digests with PDF quote checks), the secondaries read by agents one at a time (DDS, BEDM, CAAP, SDI vol. 1–2, Acing SDI), and owned-by entries from the HP, SMT, FoSA, ADP, DWA and CA extracts.
